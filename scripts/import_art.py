@@ -8,7 +8,8 @@ web size and writes:
   src/data/species.json         every Uganda species, its rank, which art exists,
                                 and its order, family, body mass and IUCN status
                                 (from the huashu sticker dataset, AviList 2026)
-  public/icons/*.png            app icons built from the Common Bulbul
+  public/icons/*.png            app icons: the crowned crane's head
+  src/app/favicon.ico           tab icon: the same
 
 Safe to re-run: unchanged sources are skipped. Run it again whenever more
 stickers arrive (flying versions appear as Stickers/<slug>-2.png over time).
@@ -125,25 +126,44 @@ def convert(src: Path, dst: Path) -> tuple[int, int]:
         return im.size
 
 
-def icons(bird: Path | None):
+CRANE = STICKERS / "balearica-regulorum.png"   # Grey Crowned Crane, Uganda's national bird
+CRANE_HEAD = (0.023, 0.0225, 0.458)                 # head and crest: left, top, right as fractions of the sticker width/height
+
+
+def crane_disc(size: int) -> Image.Image:
+    """The crane's head on a white circle, transparent outside it."""
+    with Image.open(CRANE) as im:
+        im = im.convert("RGBA")
+        W, H = im.size
+        x0, y0, x1 = CRANE_HEAD
+        side = round((x1 - x0) * W)                  # square crop
+        left, top = round(x0 * W), round(y0 * H)
+        head = im.crop((left, top, left + side, top + side)).resize((size, size), Image.LANCZOS)
+    disc = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    disc.alpha_composite(head)
+    mask = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.paste(disc, (0, 0), mask.resize((size, size), Image.LANCZOS))
+    return out
+
+
+def icons():
+    """Tab icon and app icons: the crowned crane's head on a white circle."""
+    if not CRANE.exists():
+        print("crane sticker not found; icons left as they are")
+        return
     ICONS.mkdir(parents=True, exist_ok=True)
-    for size, name in ((512, "icon-512.png"), (192, "icon-192.png"), (180, "apple-touch-icon.png"), (512, "maskable-512.png")):
-        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        r = size * (0 if name.startswith("maskable") else 0.22)
-        d.rounded_rectangle((0, 0, size - 1, size - 1), radius=r, fill=(246, 241, 231, 255))
-        if bird:
-            with Image.open(bird) as b:
-                b = b.convert("RGBA")
-                bbox = b.getchannel("A").getbbox()
-                if bbox:
-                    b = b.crop(bbox)
-                pad = size * (0.16 if name.startswith("maskable") else 0.12)
-                box = size - 2 * pad
-                sc = min(box / b.width, box / b.height)
-                b = b.resize((max(1, round(b.width * sc)), max(1, round(b.height * sc))), Image.LANCZOS)
-                im.alpha_composite(b, (round((size - b.width) / 2), round((size - b.height) / 2)))
-        im.save(ICONS / name, "PNG")
+    for size, name in ((512, "icon-512.png"), (192, "icon-192.png")):
+        crane_disc(size).save(ICONS / name, "PNG")
+    # home-screen icons are square tiles: the disc sits on the site's paper colour
+    for size, name, inset in ((180, "apple-touch-icon.png", 0.06), (512, "maskable-512.png", 0.1)):
+        tile = Image.new("RGBA", (size, size), (246, 244, 239, 255))
+        d = round(size * (1 - 2 * inset))
+        tile.alpha_composite(crane_disc(d), ((size - d) // 2, (size - d) // 2))
+        tile.save(ICONS / name, "PNG")
+    # the browser tab icon
+    crane_disc(256).save(HERE / "src" / "app" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
 
 
 def main() -> int:
@@ -195,7 +215,7 @@ def main() -> int:
         species.append({"sci": sci, "com": com, "slug": s, "rank": rank, "art": art, **traits.get(s, {})})
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps({"tz": "Africa/Kampala", "species": species}, ensure_ascii=False, indent=0), encoding="utf-8")
-    icons(find("pycnonotus-barbatus"))
+    icons()
     have = sum(1 for s in species if s["art"])
     print(f"{len(species)} species; art for {have} ({stickered} stickers; {made} converted, {kept} unchanged); {missing} without art yet; traits for {len(traits)}")
     return 0
