@@ -16,10 +16,17 @@ export function StatsView() {
 
   return (
     <>
-      <Header status={data ? `Since ${data.firstDay ? fmtDay(data.firstDay, true) : "the start"} · ${plural(data.allTime.species, "bird")}` : undefined} />
-      <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-12 flex-1">
-        <div className="flex items-baseline justify-between pt-5 mb-3">
-          <h1 className="display text-3xl">Stats</h1>
+      <Header />
+      <main className="relative z-10 mx-auto w-full max-w-[1180px] px-5 sm:px-8 pb-12 flex-1">
+        <div className="flex items-end justify-between pt-8 sm:pt-10 mb-6 gap-4">
+          <div>
+            <h1 className="display text-[2.4rem] sm:text-[3rem]">The garden in numbers.</h1>
+            {data && (
+              <p className="mono mt-3" style={{ color: "var(--muted)" }}>
+                Since {data.firstDay ? fmtDay(data.firstDay, true) : "the start"} · {plural(data.allTime.species, "species", "species")} · {plural(data.allTime.detections, "call")}
+              </p>
+            )}
+          </div>
           {data?.demo && (
             <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: "var(--seal)", color: "#fff" }}>
               demo data
@@ -52,14 +59,14 @@ export function StatsView() {
 
             {data.newThisWeek.length > 0 && (
               <section>
-                <h2 className="display text-xl mb-3">New this week</h2>
+                <h2 className="title text-xl mb-3">New this week</h2>
                 <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x">
                   {data.newThisWeek.map((s) => (
                     <Link key={s.sci} href={`/bird/${s.slug}`} className="card pressable shrink-0 w-40 p-3 snap-start">
                       <div className="h-28 relative">
                         <BirdArt species={s} />
                       </div>
-                      <div className="hand text-xl leading-tight mt-1" style={{ color: "var(--ink-2)" }}>{s.com}</div>
+                      <div className="font-bold text-[15px] leading-tight mt-2">{s.com}</div>
                       <div className="text-xs" style={{ color: "var(--ink-soft)" }}>first heard {fmtDay(s.first.slice(0, 10), true)}</div>
                     </Link>
                   ))}
@@ -132,7 +139,7 @@ function Panel({ title, hint, children }: { title: string; hint?: string; childr
   return (
     <section className="card p-4">
       <div className="flex items-baseline justify-between mb-3">
-        <h2 className="display text-xl">{title}</h2>
+        <h2 className="title text-xl">{title}</h2>
         {hint && <span className="text-xs" style={{ color: "var(--ink-soft)" }}>{hint}</span>}
       </div>
       {children}

@@ -1,0 +1,146 @@
+"use client";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { SpeciesSummary } from "@/lib/model";
+import { relTime } from "@/lib/format";
+import { BirdArt } from "./BirdArt";
+import { Icon, StatusBadge } from "./ui";
+
+const TZ = process.env.NEXT_PUBLIC_STATION_TZ || "Africa/Kampala";
+export const STICKER_CREDIT = "https://github.com/alchaincyf/huashu-bird-sticker";
+
+export function fmtGrams(g?: number): string {
+  if (g === undefined) return "";
+  if (g >= 1000) return `${(g / 1000).toFixed(g >= 10000 ? 0 : 1)} kg`;
+  return `${g < 10 ? g.toFixed(1).replace(/\.0$/, "") : Math.round(g)} g`;
+}
+export function fmtMonoDate(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)).toUpperCase();
+}
+
+export type CardTarget = { slug: string; rect: DOMRect };
+
+const CARD_W = 272;
+
+/**
+ * The quick look at a bird: sticker, weight, status and when it was first
+ * heard. It grows out of the bird that was tapped and leads on to the full page.
+ */
+export function BirdCard({
+  bird,
+  target,
+  sciNames,
+  onClose,
+  onOpen,
+}: {
+  bird: SpeciesSummary | undefined;
+  target: CardTarget | null;
+  sciNames: boolean;
+  onClose: () => void;
+  onOpen: (slug: string) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [pos, setPos] = useState<{ left: number; top: number; origin: string } | null>(null);
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- portals need the document
+  useEffect(() => setMounted(true), []);
+
+  useLayoutEffect(() => {
+    if (!target) return;
+    const r = target.rect;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const h = ref.current?.offsetHeight ?? 380;
+    const sx = window.scrollX, sy = window.scrollY;
+    let left: number, top: number, origin: string;
+    if (vw < 600) {
+      // narrow screens: below (or above) the bird, centred
+      left = Math.max(12, Math.min(vw - CARD_W - 12, r.left + r.width / 2 - CARD_W / 2));
+      const below = r.bottom + 8;
+      top = below + h < vh - 8 ? below : Math.max(8, r.top - h - 8);
+      origin = `${r.left + r.width / 2 - left}px ${top > r.top ? 0 : h}px`;
+    } else {
+      const right = r.right + 10;
+      left = right + CARD_W < vw - 12 ? right : Math.max(12, r.left - CARD_W - 10);
+      top = Math.max(12, Math.min(vh - h - 12, r.top + r.height / 2 - h / 2));
+      origin = `${left > r.left ? 0 : CARD_W}px ${r.top + r.height / 2 - top}px`;
+    }
+    setPos({ left: left + sx, top: top + sy, origin });
+  }, [target, bird]);
+
+  useEffect(() => {
+    if (!target) return;
+    const down = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) onClose();
+    };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    // let the tap that opened the card finish first
+    const id = setTimeout(() => document.addEventListener("pointerdown", down), 0);
+    document.addEventListener("keydown", key);
+    return () => {
+      clearTimeout(id);
+      document.removeEventListener("pointerdown", down);
+      document.removeEventListener("keydown", key);
+    };
+  }, [target, onClose]);
+
+  if (!mounted) return null;
+  const primary = bird ? (sciNames ? bird.sci : bird.com) : "";
+  const secondary = bird ? (sciNames ? bird.com : bird.sci) : "";
+
+  return createPortal(
+    <AnimatePresence>
+      {target && bird && (
+        <motion.div
+          key={target.slug}
+          ref={ref}
+          role="dialog"
+          aria-label={bird.com}
+          className="popover absolute z-[45] overflow-hidden"
+          style={{ width: CARD_W, left: pos?.left ?? -9999, top: pos?.top ?? 0, transformOrigin: pos?.origin ?? "center" }}
+          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.9, transition: { type: "spring", bounce: 0, duration: 0.2 } }}
+          transition={reduced ? { duration: 0.12 } : { type: "spring", bounce: 0, duration: 0.32 }}
+        >
+          <button type="button" onClick={() => onOpen(bird.slug)} className="block w-full px-5 pt-5 pb-2" aria-label={`More about the ${bird.com}`}>
+            <div style={{ height: 170 }}>
+              <BirdArt species={bird} pose={bird.art.best ?? "perched"} eager />
+            </div>
+          </button>
+          <div className="px-4 pb-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="title text-[17px] leading-tight" style={{ fontStyle: sciNames ? "italic" : undefined }}>{primary}</h3>
+              {bird.mass !== undefined && <span className="mono shrink-0" style={{ color: "var(--muted)", textTransform: "none" }}>{fmtGrams(bird.mass)}</span>}
+            </div>
+            <div className="flex items-center justify-between gap-3 mt-0.5">
+              <span className="text-[13px] truncate" style={{ color: "var(--muted)", fontStyle: sciNames ? undefined : "italic" }}>{secondary}</span>
+              <StatusBadge code={bird.iucn} />
+            </div>
+            <dl className="mono mt-3 space-y-1" style={{ color: "var(--muted)" }}>
+              <div className="flex justify-between gap-2"><dt>First heard</dt><dd style={{ color: "var(--ink)" }}>{fmtMonoDate(bird.since ?? bird.first)}</dd></div>
+              <div className="flex justify-between gap-2"><dt>Last heard</dt><dd style={{ color: "var(--ink)" }}>{relTime(bird.last).toUpperCase()}</dd></div>
+              <div className="flex justify-between gap-2"><dt>Calls</dt><dd style={{ color: "var(--ink)" }}>{bird.n.toLocaleString()}</dd></div>
+            </dl>
+            {(bird.familyEn || bird.orderEn) && (
+              <p className="text-[12px] mt-2.5 leading-snug" style={{ color: "var(--muted)" }}>
+                {[bird.familyEn, bird.orderEn].filter(Boolean).join(" · ")}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center justify-between px-2 pb-2">
+            <button type="button" onClick={() => onOpen(bird.slug)} className="btn !h-9 !px-3" style={{ color: "var(--accent)" }}>
+              Sounds, map &amp; more <Icon.arrow size={14} />
+            </button>
+            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="text-[11px] underline underline-offset-2 px-2 inline-flex items-center gap-1" style={{ color: "var(--muted)" }}>
+              Illustration <Icon.external size={10} />
+            </a>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}

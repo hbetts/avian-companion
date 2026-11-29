@@ -1,12 +1,14 @@
 import data from "@/data/species.json";
+import type { Traits } from "./model";
 
-export type ArtDims = { w: number; h: number };
-export type Species = {
+export type ArtDims = { w: number; h: number; v?: string };
+export type Species = Traits & {
   sci: string;
   com: string;
   slug: string;
   rank: number;
-  art: { perched?: ArtDims; flight?: ArtDims };
+  // best: the pose whose painting matches the real bird when only one of the two does
+  art: { perched?: ArtDims; flight?: ArtDims; best?: "perched" | "flight" };
 };
 
 const list = (data as { species: Species[] }).species;
@@ -33,6 +35,7 @@ export function speciesBySlug(slug: string): Species | undefined {
 export function describe(sci: string, com?: string) {
   const s = speciesBySci(sci);
   return {
+    ...traitsOf(s),
     sci,
     com: s?.com ?? com ?? sci,
     slug: s?.slug ?? slugify(sci),
@@ -41,6 +44,13 @@ export function describe(sci: string, com?: string) {
   };
 }
 
-export function artUrl(slug: string, pose: "perched" | "flight" = "perched") {
-  return `/birds/${slug}${pose === "flight" ? "-2" : ""}.webp`;
+export function traitsOf(s: Traits | undefined): Traits {
+  if (!s) return {};
+  const { order, orderEn, family, familyEn, seq, mass, iucn, ebird } = s;
+  return { order, orderEn, family, familyEn, seq, mass, iucn, ebird };
+}
+
+/** The bird's picture; `v` (the art's content hash) gives replaced art a new address. */
+export function artUrl(slug: string, pose: "perched" | "flight" = "perched", v?: string) {
+  return `/birds/${slug}${pose === "flight" ? "-2" : ""}.webp${v ? `?v=${v}` : ""}`;
 }

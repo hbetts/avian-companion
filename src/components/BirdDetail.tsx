@@ -4,6 +4,11 @@ import { motion, useReducedMotion } from "motion/react";
 import type { SpeciesDetail, SpeciesMedia, SpeciesSummary } from "@/lib/model";
 import { fmtDateTime, fmtDay, hourLabel, plural, relTime } from "@/lib/format";
 import { BirdArt } from "./BirdArt";
+import { StatusBadge } from "./ui";
+import { fmtGrams } from "./BirdCard";
+
+const fmtLongDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: process.env.NEXT_PUBLIC_STATION_TZ || "Africa/Kampala", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 import { AudioPlayer } from "./AudioPlayer";
 import { Bars } from "./Bars";
 import { RangeMap } from "./RangeMap";
@@ -45,7 +50,8 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   }
   const hasArt = !!(bird.art.perched || bird.art.flight);
   const bothPoses = !!(bird.art.perched && bird.art.flight);
-  const shownPose: Pose = pose ?? (bird.art.perched ? "perched" : "flight");
+  const best = bird.art.best && bird.art[bird.art.best] ? bird.art.best : undefined;
+  const shownPose: Pose = pose ?? best ?? (bird.art.perched ? "perched" : "flight");
   const link = (label: string) => media?.links.find((l) => l.label.startsWith(label));
   const paragraphs = media?.wikipedia?.extract.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) ?? [];
   const genus = bird.sci.split(" ")[0];
@@ -107,19 +113,26 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   const title = (
     <div className="card px-5 py-4">
       <h1 className="display" style={{ fontSize: wide ? "2.6rem" : "2rem" }}>{bird.com}</h1>
-      <p className="italic mt-1" style={{ color: "var(--ink-soft)", fontFamily: "var(--font-serif)" }}>{bird.sci}</p>
+      <p className="italic mt-1" style={{ color: "var(--muted)" }}>{bird.sci}</p>
+      {(bird.mass !== undefined || bird.iucn || bird.familyEn) && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <StatusBadge code={bird.iucn} full />
+          {bird.mass !== undefined && <span className="mono" style={{ color: "var(--muted)" }}>Weight <b style={{ color: "var(--ink)", textTransform: "none" }}>{fmtGrams(bird.mass)}</b></span>}
+          {bird.familyEn && <span className="text-[13px]" style={{ color: "var(--muted)" }}>{[bird.familyEn, bird.orderEn].filter(Boolean).join(" · ")}</span>}
+        </div>
+      )}
       <p className="mt-4 text-sm tabular-nums" style={{ color: "var(--ink-soft)" }}>
         <b style={{ color: "var(--ink)" }}>{detail ? detail.total.toLocaleString() : seed?.n ?? "…"}</b> heard
         {detail?.first && (
           <>
             {" · "}
-            <b style={{ color: "var(--ink)" }}>{relTime(detail.first)}</b> first heard
+            first heard <b style={{ color: "var(--ink)" }}>{fmtLongDate(detail.first)}</b>
           </>
         )}
         {detail?.last && (
           <>
             {" · "}
-            <b style={{ color: "var(--ink)" }}>{relTime(detail.last)}</b> last heard
+            last heard <b style={{ color: "var(--ink)" }}>{relTime(detail.last)}</b>
           </>
         )}
       </p>
@@ -136,7 +149,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   const about = (media?.wikipedia || detail) && (
     <Card title="About">
       {paragraphs.length ? (
-        <div className="space-y-3 text-[15px] leading-relaxed" style={{ color: "var(--ink-2)", fontFamily: "var(--font-serif)" }}>
+        <div className="space-y-3 text-[15px] leading-relaxed" style={{ color: "var(--ink-2)", }}>
           {paragraphs.slice(0, 3).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -272,7 +285,7 @@ function Fact({ label, value, italic }: { label: string; value: string; italic?:
   return (
     <div>
       <dt style={{ color: "var(--ink-soft)" }}>{label}</dt>
-      <dd className={`font-medium ${italic ? "italic" : ""}`} style={{ color: "var(--ink)", fontFamily: italic ? "var(--font-serif)" : undefined, fontSize: "0.85rem" }}>{value}</dd>
+      <dd className={`font-medium ${italic ? "italic" : ""}`} style={{ color: "var(--ink)", fontSize: "0.85rem" }}>{value}</dd>
     </div>
   );
 }
@@ -281,7 +294,7 @@ function Card({ title, hint, children }: { title: string; hint?: string; childre
   return (
     <section className="card px-5 py-4">
       <div className="flex items-baseline justify-between mb-3">
-        <h2 className="display text-xl">{title}</h2>
+        <h2 className="title text-xl">{title}</h2>
         {hint && <span className="text-xs" style={{ color: "var(--ink-soft)" }}>{hint}</span>}
       </div>
       {children}

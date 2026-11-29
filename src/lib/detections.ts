@@ -9,9 +9,10 @@ import type {
   SpeciesDetail,
   SpeciesSummary,
   StatsResponse,
+  Traits,
 } from "./model";
 import { dayKey, lastDays, localToMs, hourOf } from "./time";
-import { describe } from "./species";
+import { describe, traitsOf } from "./species";
 import { STATION_TZ } from "./config";
 
 export const INDEX_KEY = "index.json";
@@ -125,6 +126,7 @@ function accumulate(acc: Map<string, Acc>, date: string, d: Detection, sinceMs: 
 function toSummary(sci: string, a: Acc): SpeciesSummary {
   const info = describe(sci, a.com);
   return {
+    ...traitsOf(info),
     sci,
     com: info.com,
     slug: info.slug,
@@ -216,7 +218,17 @@ export async function detectionsFor(range: Range): Promise<DetectionsResponse> {
     }
   }
 
-  const species = [...acc.entries()].map(([sci, a]) => toSummary(sci, a)).sort((x, y) => y.n - x.n || x.rank - y.rank);
+  const species = [...acc.entries()]
+    .map(([sci, a]) => {
+      const sum = toSummary(sci, a);
+      const ever = index.species[sci]?.first;
+      if (ever) {
+        const [d, t] = ever.split(" ");
+        sum.since = new Date(localToMs(d, t)).toISOString();
+      }
+      return sum;
+    })
+    .sort((x, y) => y.n - x.n || x.rank - y.rank);
   const lastHeard = species.reduce<string | null>((m, s) => (s.last && (!m || s.last > m) ? s.last : m), null);
   return {
     range,
@@ -227,6 +239,9 @@ export async function detectionsFor(range: Range): Promise<DetectionsResponse> {
     lastHeard,
     totals: { detections: species.reduce((n, s) => n + s.n, 0), species: species.length },
     species,
+    days: Object.entries(index.days)
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, v]) => ({ date, n: v.n })),
   };
 }
 
@@ -328,6 +343,7 @@ export async function speciesDetail(slug: string): Promise<SpeciesDetail | null>
     return new Date(localToMs(d, t)).toISOString();
   };
   return {
+    ...traitsOf(info as Traits),
     sci,
     com: info.com,
     slug: info.slug,

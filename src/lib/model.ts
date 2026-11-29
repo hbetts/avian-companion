@@ -53,17 +53,30 @@ export const RANGE_LABEL: Record<Range, string> = {
   all: "All time",
 };
 
-export type ArtDims = { w: number; h: number };
+export type ArtDims = { w: number; h: number; v?: string }; // v: content hash, busts caches
 
-export type SpeciesSummary = {
+/** Field-guide facts from the sticker dataset (AviList 2026, AVONET mass, BirdLife status). */
+export type Traits = {
+  order?: string; // "Passeriformes"
+  orderEn?: string; // "Perching birds"
+  family?: string; // "Pycnonotidae"
+  familyEn?: string; // "Bulbuls"
+  seq?: number; // AviList sequence, for taxonomic order
+  mass?: number; // grams
+  iucn?: string; // "LC", "NT", "VU", "EN", "CR", "DD"…
+  ebird?: string;
+};
+
+export type SpeciesSummary = Traits & {
   sci: string;
   com: string;
   slug: string;
   rank: number;
-  art: { perched?: ArtDims; flight?: ArtDims };
+  art: { perched?: ArtDims; flight?: ArtDims; best?: "perched" | "flight" };
   n: number;
-  first: string | null; // ISO instant
+  first: string | null; // ISO instant, first call within the range
   last: string | null; // ISO instant
+  since?: string; // ISO instant: the first time this bird was ever heard
   hours: number[]; // 24 buckets within the range (from day files only)
   best: number; // best confidence in range
   clip?: string; // most recent uploaded clip in range
@@ -81,6 +94,7 @@ export type DetectionsResponse = {
   lastHeard: string | null;
   totals: { detections: number; species: number };
   species: SpeciesSummary[];
+  days: { date: string; n: number }[]; // every day the station has sent, oldest first
 };
 
 export type DaySeries = { date: string; detections: number; species: number };
@@ -102,7 +116,7 @@ export type StatsResponse = {
   lifeList: { sci: string; com: string; slug: string; first: string; total: number; art: SpeciesSummary["art"] }[];
 };
 
-export type SpeciesDetail = {
+export type SpeciesDetail = Traits & {
   sci: string;
   com: string;
   slug: string;

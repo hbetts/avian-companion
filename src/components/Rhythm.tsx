@@ -57,7 +57,8 @@ export function Rhythm({ data, height = 190 }: { data: RhythmData; height?: numb
 
   const weekPts = week.map((v, i) => ({ x: xOf(i), y: yOf(v) }));
   const todayPts = today.slice(0, nowBucket + 1).map((v, i) => ({ x: xOf(i), y: yOf(v) }));
-  if (todayPts.length) todayPts.push({ x: nowX, y: yOf(today[nowBucket]) });
+  // carry the line on to the current minute, unless that is where the last point already sits (a zero-width step is 0/0)
+  if (todayPts.length && nowX > todayPts[todayPts.length - 1].x + 0.5) todayPts.push({ x: nowX, y: yOf(today[nowBucket]) });
   const nowY = yOf(today[nowBucket]);
 
   // a handful of round gridlines

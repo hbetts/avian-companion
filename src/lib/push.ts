@@ -68,7 +68,7 @@ export async function notifyEvents(events: BirdEvent[], origin: string): Promise
       ev.type === "new_species"
         ? { title: `New bird: ${info.com}`, body: `Heard for the first time at ${time}. Tap to see it.`, tag: `new-${info.slug}` }
         : { title: `${info.com} is back`, body: `First call of the day at ${time}.`, tag: `today-${info.slug}` };
-    if (info.art.perched) msg.icon = `${origin}${artUrl(info.slug)}`;
+    if (info.art.perched) msg.icon = `${origin}${artUrl(info.slug, "perched", info.art.perched.v)}`;
     msg.url = `/bird/${info.slug}`;
     for (const sub of subs) {
       const want = ev.type === "new_species" ? sub.prefs?.newSpecies !== false : !!sub.prefs?.firstToday;

@@ -1,12 +1,9 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { SpeciesSummary } from "@/lib/model";
-import { artUrl } from "@/lib/species";
-import { maskFromImage, placeLabel, toPathD, type Mask } from "@/lib/contour";
+import type { Arrangement } from "./prefs";
 import { BirdArt } from "./BirdArt";
-
-const COUNT_EXP = 0.4;
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -15,298 +12,246 @@ function hash(s: string): number {
 }
 
 type Pose = "perched" | "flight";
-
-/** The name set along the bird, in the mask's coordinate space. */
-export type Label = {
-  d: string; // path for the baseline
-  fs: number; // font size, mask units
-  vw: number; // viewBox width (mask width)
-  vh: number;
-  fallback: boolean;
-};
-
-export type Tile = SpeciesSummary & {
-  x: number; // left, px
-  y: number; // top, px
-  w: number; // image width
-  h: number; // image height
-  rot: number;
-  pose: Pose;
-  z: number;
-  label: Label;
-};
-
-type Box = { x: number; y: number; w: number; h: number };
-const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-
-// ------------------------------------------------------------ silhouettes
-
-const masks = new Map<string, Mask | null>();
-const pending = new Set<string>();
-
-/** Loads a silhouette for every bird shown; bumps a counter as each arrives so the layout can re-run. */
-function useMasks(species: SpeciesSummary[], poses: Map<string, Pose>) {
-  const [version, setVersion] = useState(0);
-  useEffect(() => {
-    let alive = true;
-    for (const s of species) {
-      const pose = poses.get(s.slug);
-      if (!pose || !s.art[pose]) continue;
-      const key = `${s.slug}/${pose}`;
-      if (masks.has(key) || pending.has(key)) continue;
-      pending.add(key);
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => {
-        masks.set(key, maskFromImage(img, 96));
-        pending.delete(key);
-        if (alive) setVersion((v) => v + 1);
-      };
-      img.onerror = () => {
-        masks.set(key, null);
-        pending.delete(key);
-      };
-      img.src = artUrl(s.slug, pose);
-    }
-    return () => {
-      alive = false;
-    };
-  }, [species, poses]);
-  return version;
-}
-
-let measureCtx: CanvasRenderingContext2D | null = null;
-let handFamily = "";
-const widths = new Map<string, number>();
-/** Width of a name in the hand font at a given size, in px. */
-function textWidth(text: string, fs: number): number {
-  const key = `${fs.toFixed(1)}|${text}`;
-  const hit = widths.get(key);
-  if (hit !== undefined) return hit;
-  if (!measureCtx && typeof document !== "undefined") {
-    measureCtx = document.createElement("canvas").getContext("2d");
-    const probe = document.createElement("span");
-    probe.className = "hand";
-    probe.style.position = "absolute";
-    probe.style.visibility = "hidden";
-    document.body.appendChild(probe);
-    handFamily = getComputedStyle(probe).fontFamily || "cursive";
-    probe.remove();
-  }
-  let w = text.length * fs * 0.46;
-  if (measureCtx) {
-    measureCtx.font = `600 ${fs}px ${handFamily}`;
-    const m = measureCtx.measureText(text).width;
-    if (m > 0) w = m;
-  }
-  widths.set(key, w);
-  return w;
-}
-
 const poseFor = (s: SpeciesSummary): Pose => {
-  const r = hash(s.slug);
-  return s.art.perched && (!s.art.flight || r < 0.7) ? "perched" : s.art.flight ? "flight" : "perched";
+  const best = s.art.best;
+  if (best && s.art[best]) return best;
+  return s.art.perched ? "perched" : s.art.flight ? "flight" : "perched";
 };
+
+/* ------------------------------------------------------------- shapes */
+
+/** Distance from the centre to the shape's edge along angle θ, for a shape of half-height 1 and half-width a. */
+type Edge = (theta: number) => number;
+
+function rectEdge(a: number): Edge {
+  return (t) => Math.min(a / Math.max(1e-6, Math.abs(Math.cos(t))), 1 / Math.max(1e-6, Math.abs(Math.sin(t))));
+}
+function ovalEdge(a: number): Edge {
+  return (t) => 1 / Math.sqrt((Math.cos(t) / a) ** 2 + Math.sin(t) ** 2);
+}
+/** A cumulus: a big dome, smaller puffs either side, a flatter base. Ray-marched once into a lookup table. */
+function cloudEdge(a: number): Edge {
+  // [x, y, r]; y grows downward, the base is cut flat
+  const puffs: [number, number, number][] = [
+    [0.08 * a, -0.28, 0.72],
+    [-0.42 * a, -0.08, 0.56],
+    [0.6 * a, 0.02, 0.5],
+    [-0.82 * a, 0.24, 0.36],
+    [0.9 * a, 0.28, 0.32],
+    [-0.3 * a, 0.3, 0.42],
+    [0.3 * a, 0.3, 0.42],
+  ];
+  const inside = (x: number, y: number) => y <= 0.6 && puffs.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r);
+  const N = 360;
+  const table = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const t = (i / N) * Math.PI * 2;
+    let r = 0;
+    while (r < 4 && inside(Math.cos(t) * r, Math.sin(t) * r)) r += 0.01;
+    table[i] = Math.max(0.2, r);
+  }
+  return (t) => {
+    const u = ((t / (Math.PI * 2)) % 1 + 1) % 1;
+    return table[Math.round(u * N) % N];
+  };
+}
+
+const SHAPE_ASPECT: Record<Arrangement, number> = { rect: 1.55, oval: 1.45, cloud: 1.5 };
+
+/* ------------------------------------------------------------- packing */
+
+export type Tile = SpeciesSummary & { x: number; y: number; w: number; h: number; pose: Pose; d: number; z: number };
+
+const CELL = 4; // packing grid, layout units
+const BASE = 64; // typical bird size, layout units
 
 /**
- * The collage: the most-heard bird in the middle, the rest placed around it
- * along a spiral with air between them, like cut-outs laid out on a table.
- * Sizes follow the frame's count^0.4 rule. Each name runs along its bird's
- * outline, on the back, belly or wing, wherever the silhouette offers a
- * clean edge. The whole arrangement is then scaled to fit.
+ * Lays the birds out like stickers on a page: the biggest first, near the
+ * middle, then each one in the free spot closest to the centre of the chosen
+ * shape. Positions are ranked by how far out they sit relative to the shape's
+ * own edge, so the pile grows as a scaled copy of the rectangle, oval or cloud.
  */
-export function layoutTiles(species: SpeciesSummary[], W: number, H: number, maskOf: (slug: string, pose: Pose) => Mask | null | undefined): Tile[] {
-  if (!species.length || W < 50 || H < 50) return [];
-  const sorted = [...species].sort((a, b) => b.n - a.n || a.rank - b.rank);
-  const weights = sorted.map((s) => Math.pow(Math.max(1, s.n), COUNT_EXP));
-  const sum = weights.reduce((a, b) => a + b, 0);
-  const n = sorted.length;
-  const budget = W * H * (n <= 2 ? 0.22 : n <= 6 ? 0.36 : n <= 12 ? 0.5 : 0.58);
-  const maxSide = Math.min(W * 0.55, H * 0.6, 480);
-  const GAP = 22; // clear air between any two birds (names included), before scaling
+export function pack(species: SpeciesSummary[], arrangement: Arrangement, trueSize: boolean, aspect: number): { tiles: Tile[]; w: number; h: number } {
+  if (!species.length) return { tiles: [], w: 0, h: 0 };
+  const masses = species.map((s) => s.mass).filter((m): m is number => !!m).sort((a, b) => a - b);
+  const medMass = masses[Math.floor(masses.length / 2)] ?? 30;
 
-  // 1. sizes and names
-  const sized = sorted.map((s, i) => {
+  // linear size: cube root of body mass (true size) or a gentle curve of calls
+  let sized = species.map((s) => {
+    const L = trueSize ? Math.cbrt(s.mass ?? medMass) : Math.pow(Math.max(1, s.n), 0.3);
     const pose = poseFor(s);
     const dims = s.art[pose] ?? s.art.perched ?? s.art.flight;
-    const ar = dims ? dims.w / dims.h : 1;
-    const area = (budget * weights[i]) / sum;
-    let w = Math.sqrt(area * ar);
-    let h = Math.sqrt(area / ar);
-    const big = Math.max(w, h);
-    if (big > maxSide) {
-      w *= maxSide / big;
-      h *= maxSide / big;
-    }
-    const fs = Math.max(14, Math.min(24, w * 0.11));
-    const text = s.com + (s.n > 1 ? `  ×${s.n}` : "");
-    const len = textWidth(text, fs);
-    // the label lives in mask units; k converts tile px to mask units
-    const mask = maskOf(s.slug, pose);
-    const vw = mask?.w ?? 96;
-    const vh = mask?.h ?? Math.max(8, Math.round(96 / ar));
-    const k = vw / w;
-    const placed = mask
-      ? placeLabel(mask, len * k, fs * 0.72 * k)
-      : { points: [{ x: vw / 2 - (len * k) / 2, y: vh + 1.5 * k + fs * 0.72 * k }, { x: vw / 2 + (len * k) / 2, y: vh + 1.5 * k + fs * 0.72 * k }], capH: fs * 0.72 * k, fallback: true };
-    // the outer extent of the bird plus its name, in tile px, relative to the tile's top-left
-    let minX = 0, minY = 0, maxX = w, maxY = h;
-    for (const p of placed.points) {
-      minX = Math.min(minX, (p.x - placed.capH) / k);
-      minY = Math.min(minY, (p.y - placed.capH) / k);
-      maxX = Math.max(maxX, (p.x + placed.capH) / k);
-      maxY = Math.max(maxY, (p.y + placed.capH) / k);
-    }
-    const label: Label = { d: toPathD(placed.points), fs: fs * k, vw, vh, fallback: placed.fallback };
-    return { s, w, h, pose, rot: (hash(s.slug + "r") - 0.5) * 8, label, ext: { x: minX, y: minY, w: maxX - minX, h: maxY - minY } };
+    const ar = dims ? dims.w / dims.h : 1.15;
+    return { s, L, ar, pose, r: hash(s.slug) };
   });
+  const Lmax = Math.max(...sized.map((t) => t.L));
+  sized = sized.map((t) => ({ ...t, L: Math.max(t.L, Lmax / 7) }));
+  const geo = Math.exp(sized.reduce((a, t) => a + Math.log(t.L), 0) / sized.length);
+  const k = BASE / geo;
+  const boxes = sized
+    .map((t) => {
+      const L = t.L * k;
+      return { ...t, bw: L * Math.sqrt(t.ar), bh: L / Math.sqrt(t.ar) };
+    })
+    .sort((a, b) => b.L - a.L || a.r - b.r);
 
-  // 2. placement, biggest first, along a spiral that follows the container's shape
-  const bodies: Box[] = [];
-  const pos: { x: number; y: number }[] = [];
-  const stretch = Math.max(0.55, Math.min(1.9, W / H));
-  sized.forEach((t, i) => {
-    // cut-outs are mostly air at the corners, so the body is a touch smaller than its extent, plus the gap
-    const box = { w: t.ext.w * 0.94 + GAP, h: t.ext.h * 0.94 + GAP };
-    const ecx = t.ext.x + t.ext.w / 2, ecy = t.ext.y + t.ext.h / 2; // extent centre, relative to tile origin
-    if (i === 0) {
-      pos.push({ x: -ecx, y: -ecy });
-      bodies.push({ x: -box.w / 2, y: -box.h / 2, ...box });
-      return;
+  const edge = arrangement === "rect" ? rectEdge(aspect) : arrangement === "oval" ? ovalEdge(aspect) : cloudEdge(aspect);
+  // stickers are mostly air at the corners: their footprints may overlap a little
+  const foot = boxes.map((b) => ({ fw: Math.max(1, Math.round((b.bw * 0.84) / CELL)), fh: Math.max(1, Math.round((b.bh * 0.84) / CELL)) }));
+  const need = foot.reduce((a, f) => a + f.fw * f.fh, 0);
+  // area of the shape at scale 1, in cells: ½∮R²dθ
+  let shapeArea = 0;
+  for (let i = 0; i < 180; i++) shapeArea += 0.5 * edge((i / 180) * Math.PI * 2) ** 2 * ((Math.PI * 2) / 180);
+
+  for (let grow = 1.5; grow < 6; grow *= 1.3) {
+    const scale = Math.sqrt((need * grow) / shapeArea); // half-height of the shape, cells
+    const gw = Math.ceil(scale * aspect * 2.6) + 40;
+    const gh = Math.ceil(scale * 2.6) + 40;
+    const ox = gw / 2, oy = gh / 2;
+    // candidate centres, nearest the middle (in shape terms) first; a little jitter keeps rings from showing
+    const cands: { i: number; d: number }[] = [];
+    for (let y = 0; y < gh; y++) {
+      for (let x = 0; x < gw; x++) {
+        const dx = x - ox, dy = y - oy;
+        const d = Math.hypot(dx, dy) / (edge(Math.atan2(dy, dx)) * scale);
+        if (d < 1.25) cands.push({ i: y * gw + x, d: d + hash(`${x},${y}`) * 0.035 });
+      }
     }
-    const phase = hash(t.s.slug + "p") * Math.PI * 2;
-    let best: { x: number; y: number } | null = null;
-    for (let theta = 0.2; theta < 90 && !best; theta += 0.12) {
-      const r = 5 * theta;
-      const cx = Math.cos(theta + phase) * r * stretch;
-      const cy = Math.sin(theta + phase) * r;
-      const cand = { x: cx - box.w / 2, y: cy - box.h / 2, ...box };
-      if (!bodies.some((p) => overlaps(p, cand))) best = { x: cx - ecx, y: cy - ecy };
+    cands.sort((a, b) => a.d - b.d);
+    const occ = new Uint8Array(gw * gh);
+    const fits = (x0: number, y0: number, fw: number, fh: number) => {
+      if (x0 < 0 || y0 < 0 || x0 + fw > gw || y0 + fh > gh) return false;
+      for (let y = y0; y < y0 + fh; y++) for (let x = x0; x < x0 + fw; x++) if (occ[y * gw + x]) return false;
+      return true;
+    };
+    const placed: Tile[] = [];
+    let start = 0;
+    let ok = true;
+    for (let b = 0; b < boxes.length; b++) {
+      const { fw, fh } = foot[b];
+      while (start < cands.length && occ[cands[start].i]) start++;
+      let spot = -1;
+      for (let c = start; c < cands.length; c++) {
+        const ci = cands[c].i;
+        if (occ[ci]) continue;
+        const cx = ci % gw, cy = (ci - cx) / gw;
+        if (fits(cx - (fw >> 1), cy - (fh >> 1), fw, fh)) {
+          spot = c;
+          break;
+        }
+      }
+      if (spot < 0) {
+        ok = false;
+        break;
+      }
+      const ci = cands[spot].i;
+      const cx = ci % gw, cy = (ci - cx) / gw;
+      for (let y = cy - (fh >> 1); y < cy - (fh >> 1) + fh; y++) for (let x = cx - (fw >> 1); x < cx - (fw >> 1) + fw; x++) occ[y * gw + x] = 1;
+      const bx = boxes[b];
+      placed.push({
+        ...bx.s,
+        pose: bx.pose,
+        w: bx.bw,
+        h: bx.bh,
+        x: cx * CELL - bx.bw / 2,
+        y: cy * CELL - bx.bh / 2,
+        d: cands[spot].d,
+        z: b,
+      });
     }
-    const p = best ?? { x: 0, y: 0 };
-    pos.push(p);
-    bodies.push({ x: p.x + ecx - box.w / 2, y: p.y + ecy - box.h / 2, ...box });
-  });
-
-  // 3. fit to the container
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  sized.forEach((t, i) => {
-    minX = Math.min(minX, pos[i].x + t.ext.x);
-    minY = Math.min(minY, pos[i].y + t.ext.y);
-    maxX = Math.max(maxX, pos[i].x + t.ext.x + t.ext.w);
-    maxY = Math.max(maxY, pos[i].y + t.ext.y + t.ext.h);
-  });
-  const bw = maxX - minX, bh = maxY - minY;
-  const scale = Math.min((W - 24) / bw, (H - 24) / bh, n <= 3 ? 1 : 1.35);
-  const ox = (W - bw * scale) / 2 - minX * scale;
-  const oy = (H - bh * scale) / 2 - minY * scale;
-
-  return sized.map((t, i) => ({
-    ...t.s,
-    x: pos[i].x * scale + ox,
-    y: pos[i].y * scale + oy,
-    w: t.w * scale,
-    h: t.h * scale,
-    rot: t.rot,
-    pose: t.pose,
-    z: n - i, // smaller birds sit on top of bigger ones
-    label: t.label,
-  }));
+    if (!ok) continue;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const t of placed) {
+      minX = Math.min(minX, t.x);
+      minY = Math.min(minY, t.y);
+      maxX = Math.max(maxX, t.x + t.w);
+      maxY = Math.max(maxY, t.y + t.h);
+    }
+    for (const t of placed) {
+      t.x -= minX;
+      t.y -= minY;
+    }
+    return { tiles: placed, w: maxX - minX, h: maxY - minY };
+  }
+  return { tiles: [], w: 0, h: 0 };
 }
+
+/* ------------------------------------------------------------ component */
 
 export function Collage({
   species,
-  rangeKey,
+  arrangement,
+  trueSize,
+  sciNames,
   onSelect,
   selected,
 }: {
   species: SpeciesSummary[];
-  rangeKey: string;
-  onSelect: (slug: string) => void;
+  arrangement: Arrangement;
+  trueSize: boolean;
+  sciNames: boolean;
+  onSelect: (slug: string, rect: DOMRect) => void;
   selected: string | null;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [W, setW] = useState(0);
   const reduced = useReducedMotion();
-  const poses = useMemo(() => new Map(species.map((s) => [s.slug, poseFor(s)])), [species]);
-  const maskVersion = useMasks(species, poses);
-
-  const measure = () => {
-    const el = ref.current;
-    if (!el) return;
-    const w = el.clientWidth;
-    const h = Math.max(380, window.innerHeight - el.getBoundingClientRect().top - 20);
-    setSize((s) => (Math.abs(s.w - w) > 1 || Math.abs(s.h - h) > 1 ? { w, h } : s));
-  };
 
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const measure = () => setW(el.clientWidth);
+    measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
+  const aspect = W && W < 640 ? 0.95 : SHAPE_ASPECT[arrangement];
+  const layout = useMemo(() => pack(species, arrangement, trueSize, aspect), [species, arrangement, trueSize, aspect]);
 
-  const tiles = useMemo(
-    () => layoutTiles(species, size.w, size.h, (slug, pose) => masks.get(`${slug}/${pose}`)),
-    // maskVersion is the signal that another silhouette has arrived
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [species, size.w, size.h, maskVersion],
-  );
-  const spring = reduced ? { duration: 0.2 } : { type: "spring" as const, bounce: 0, duration: 0.6 };
+  // fit the width; never blow a handful of birds up past a comfortable size
+  const pad = 8;
+  const s = layout.w ? Math.min((W - pad * 2) / layout.w, W < 640 ? 1.25 : 1.9) : 1;
+  const H = layout.h * s;
+  const left = (W - layout.w * s) / 2;
+  const dMax = layout.tiles.reduce((m, t) => Math.max(m, t.d), 0);
+  const fadeEdge = layout.tiles.length > 40;
+  const spring = reduced ? { duration: 0.15 } : { type: "spring" as const, bounce: 0, duration: 0.55 };
 
   return (
-    <div ref={ref} className="paper-sheet relative w-full overflow-hidden" style={{ height: size.h || 380 }}>
+    <div ref={ref} className="relative w-full" style={{ height: W ? H + pad * 2 : 360, transition: reduced ? undefined : "height 400ms cubic-bezier(.16,1,.3,1)" }}>
       <AnimatePresence initial={false}>
-        {tiles.map((t, i) => (
-          <motion.button
-            key={t.slug}
-            layout
-            type="button"
-            aria-label={`${t.com}, heard ${t.n} ${t.n === 1 ? "time" : "times"}`}
-            onClick={() => onSelect(t.slug)}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.3, rotate: t.rot - 12 }}
-            animate={{ opacity: 1, scale: 1, rotate: t.rot }}
-            exit={reduced ? { opacity: 0, transition: { duration: 0.15 } } : { opacity: 0, scale: 0.4, transition: { type: "spring", bounce: 0, duration: 0.35 } }}
-            transition={reduced ? { duration: 0.2 } : { layout: spring, type: "spring", bounce: 0.24, duration: 0.7, delay: Math.min(0.45, i * 0.025) }}
-            whileHover={reduced ? undefined : { scale: 1.04, zIndex: 100 }}
-            whileTap={{ scale: 0.96 }}
-            className="absolute select-none rounded-2xl"
-            style={{ left: t.x, top: t.y, width: t.w, height: t.h, zIndex: selected === t.slug ? 101 : t.z, transformOrigin: "50% 60%", overflow: "visible" }}
-            data-range={rangeKey}
-          >
-            <BirdArt species={t} pose={t.pose} layoutId={`art-${t.slug}`} eager />
-            <svg
-              className="absolute left-0 top-0 pointer-events-none"
-              width={t.w}
-              height={t.h}
-              viewBox={`0 0 ${t.label.vw} ${t.label.vh}`}
-              preserveAspectRatio="none"
-              style={{ overflow: "visible" }}
-              aria-hidden
-            >
-              <defs>
-                <path id={`lbl-${t.slug}`} d={t.label.d} />
-              </defs>
-              <text className="hand" fontSize={t.label.fs} fill="var(--collage-ink)" style={{ fontWeight: 600 }}>
-                <textPath href={`#lbl-${t.slug}`} startOffset="0">
-                  {t.com}
-                  {t.n > 1 && (
-                    <tspan fill="var(--collage-ink-soft)" fontSize={t.label.fs * 0.62} style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}>
-                      {"  "}×{t.n}
-                    </tspan>
-                  )}
-                </textPath>
-              </text>
-            </svg>
-          </motion.button>
-        ))}
+        {W > 0 &&
+          layout.tiles.map((t, i) => {
+            const u = dMax ? t.d / dMax : 0;
+            const fade = fadeEdge ? 1 - 0.55 * Math.min(1, Math.max(0, (u - 0.8) / 0.2)) ** 1.5 : 1;
+            const name = sciNames ? t.sci : t.com;
+            return (
+              <motion.button
+                key={t.slug}
+                type="button"
+                aria-label={`${t.com}, heard ${t.n} ${t.n === 1 ? "time" : "times"}`}
+                onClick={(e) => onSelect(t.slug, e.currentTarget.getBoundingClientRect())}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, x: left + t.x * s, y: pad + t.y * s, width: t.w * s, height: t.h * s }}
+                animate={{ opacity: fade, scale: 1, x: left + t.x * s, y: pad + t.y * s, width: t.w * s, height: t.h * s }}
+                exit={reduced ? { opacity: 0, transition: { duration: 0.12 } } : { opacity: 0, scale: 0.6, transition: { type: "spring", bounce: 0, duration: 0.3 } }}
+                transition={{ ...spring, opacity: { duration: 0.25 }, delay: reduced ? 0 : Math.min(0.35, i * 0.006) }}
+                whileHover={reduced ? undefined : { scale: 1.08, opacity: 1, transition: { type: "spring", bounce: 0, duration: 0.25 } }}
+                whileTap={{ scale: 0.95 }}
+                className="group absolute left-0 top-0 select-none hover:!z-[600] focus-visible:!z-[600]"
+                style={{ zIndex: selected === t.slug ? 500 : 1 + (layout.tiles.length - t.z) }}
+              >
+                <BirdArt species={t} pose={t.pose} eager={i < 80} />
+                <span
+                  className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 mt-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[12px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"
+                  style={{ background: "var(--ink)", color: "var(--paper)", fontStyle: sciNames ? "italic" : undefined }}
+                >
+                  {name}
+                </span>
+              </motion.button>
+            );
+          })}
       </AnimatePresence>
     </div>
   );

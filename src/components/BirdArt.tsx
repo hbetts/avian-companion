@@ -2,9 +2,9 @@
 import { motion } from "motion/react";
 import { artUrl } from "@/lib/species";
 
-type Art = { perched?: { w: number; h: number }; flight?: { w: number; h: number } };
+type Art = { perched?: { w: number; h: number; v?: string }; flight?: { w: number; h: number; v?: string } };
 
-/** A cut-out painting of the bird, or a quiet placeholder when none is painted yet. */
+/** The bird's sticker (or cut-out painting), or a quiet placeholder when there is none yet. */
 export function BirdArt({
   species,
   pose = "perched",
@@ -32,15 +32,15 @@ export function BirdArt({
         aria-hidden
       >
         <div
-          className="hand rounded-full flex items-center justify-center"
+          className="title rounded-full flex items-center justify-center"
           style={{
-            width: "86%",
+            width: "80%",
             maxHeight: "100%",
             aspectRatio: "1",
-            background: "#e9e1cc",
-            color: "#8a7f70",
-            fontSize: "clamp(18px, 40%, 64px)",
-            boxShadow: "inset 0 0 0 1px rgba(26,22,18,0.08)",
+            background: "var(--surface)",
+            color: "var(--faint)",
+            fontSize: "clamp(12px, 30%, 48px)",
+            boxShadow: "inset 0 0 0 1px var(--hairline)",
           }}
         >
           {initials}
@@ -51,11 +51,11 @@ export function BirdArt({
   return (
     <motion.img
       layoutId={layoutId}
-      src={artUrl(species.slug, p)}
+      src={artUrl(species.slug, p, species.art[p]?.v)}
       alt=""
       draggable={false}
       className={`w-full h-full object-contain pointer-events-none ${className}`}
-      style={{ filter: "drop-shadow(0 6px 10px rgba(26,22,18,0.16))" }}
+      style={{ filter: "var(--sticker-shadow)" }}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />
