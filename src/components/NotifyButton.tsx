@@ -154,7 +154,7 @@ export function NotifyButton({ variant = "icon" }: { variant?: "icon" | "primary
             {state === "unsupported" && <p style={{ color: "var(--ink-soft)" }}>This browser cannot receive notifications.</p>}
             {state === "install" && (
               <p style={{ color: "var(--ink-2)" }}>
-                On iPhone, first add Visitors to your Home Screen (Share → Add to Home Screen), then open it from there and come back here.
+                On iPhone, first add Betts’ Birds to your Home Screen (Share → Add to Home Screen), then open it from there and come back here.
               </p>
             )}
             {state === "denied" && <p style={{ color: "var(--ink-2)" }}>Notifications are blocked for this site in your browser settings.</p>}

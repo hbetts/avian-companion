@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Forward BirdNET-Pi detections to the Visitors web app.
+"""Forward BirdNET-Pi detections to the Betts’ Birds web app.
 
 Runs on the Raspberry Pi next to BirdNET-Pi / AvianVisitors. Once a minute it
 reads today's detections from BirdNET-Pi's SQLite database and posts the whole

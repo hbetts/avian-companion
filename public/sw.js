@@ -1,4 +1,4 @@
-/* Visitors service worker: receives push notifications about new birds. */
+/* Betts’ Birds service worker: receives push notifications about new birds. */
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 

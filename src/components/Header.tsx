@@ -12,7 +12,7 @@ export function Header() {
     <header className="glass sticky top-0 z-30 border-b hairline" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8 h-[60px] flex items-center gap-2">
         <Link href="/" className="title text-[19px] mr-auto" style={{ letterSpacing: "-0.01em" }}>
-          Visitors
+          Betts’ Birds
         </Link>
         <nav className="flex items-center gap-1 text-[14px] font-medium">
           <Tab href="/" active={birds}>Birds</Tab>

@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     const stored = await getSubscription(body.endpoint);
     if (!stored) return Response.json({ error: "not subscribed" }, { status: 404 });
     const ok = await sendTo(stored, {
-      title: "Visitors is listening",
+      title: "Betts’ Birds is listening",
       body: "You will hear about new birds here.",
       icon: `${new URL(req.url).origin}/icons/icon-192.png`,
       url: "/",

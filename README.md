@@ -1,4 +1,4 @@
-# Visitors
+# Betts’ Birds
 
 A companion web app for the bird frame: the same collage of birds heard at the
 window that the e-ink frame shows, with more range (today, 24 hours, week,

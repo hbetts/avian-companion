@@ -1,5 +1,5 @@
 [Unit]
-Description=Forward BirdNET-Pi detections to the Visitors web app
+Description=Forward BirdNET-Pi detections to the Betts’ Birds web app
 After=network-online.target
 Wants=network-online.target
 

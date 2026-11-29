@@ -28,10 +28,10 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", dis
 const station = process.env.NEXT_PUBLIC_STATION_NAME || "the window";
 
 export const metadata: Metadata = {
-  title: { default: "Visitors", template: "%s · Visitors" },
+  title: { default: "Betts’ Birds", template: "%s · Betts’ Birds" },
   description: `The birds heard near ${station}, as a sticker collage.`,
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Visitors", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Betts’ Birds", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 
