@@ -63,12 +63,13 @@ const SHAPE_ASPECT: Record<Arrangement, number> = { rect: 1.55, oval: 1.45, clou
 export type Tile = SpeciesSummary & { x: number; y: number; w: number; h: number; pose: Pose; d: number; z: number };
 
 const CELL = 4; // packing grid, layout units
+const GAP = 4; // clear space between neighbouring birds, layout units
 const BASE = 64; // typical bird size, layout units
 
 /**
  * Lays the birds out like stickers on a page: the biggest first, near the
  * middle, then each one in the free spot closest to the centre of the chosen
- * shape. Positions are ranked by how far out they sit relative to the shape's
+ * shape. Pictures are cropped to the bird, and no two pictures' boxes overlap. Positions are ranked by how far out they sit relative to the shape's
  * own edge, so the pile grows as a scaled copy of the rectangle, oval or cloud.
  */
 export function pack(species: SpeciesSummary[], arrangement: Arrangement, trueSize: boolean, aspect: number): { tiles: Tile[]; w: number; h: number } {
@@ -96,8 +97,8 @@ export function pack(species: SpeciesSummary[], arrangement: Arrangement, trueSi
     .sort((a, b) => b.L - a.L || a.r - b.r);
 
   const edge = arrangement === "rect" ? rectEdge(aspect) : arrangement === "oval" ? ovalEdge(aspect) : cloudEdge(aspect);
-  // stickers are mostly air at the corners: their footprints may overlap a little
-  const foot = boxes.map((b) => ({ fw: Math.max(1, Math.round((b.bw * 0.84) / CELL)), fh: Math.max(1, Math.round((b.bh * 0.84) / CELL)) }));
+  // each bird reserves its whole picture plus a gap, rounded up, so no two ever touch
+  const foot = boxes.map((b) => ({ fw: Math.ceil((b.bw + GAP) / CELL), fh: Math.ceil((b.bh + GAP) / CELL) }));
   const need = foot.reduce((a, f) => a + f.fw * f.fh, 0);
   // area of the shape at scale 1, in cells: ½∮R²dθ
   let shapeArea = 0;
@@ -153,8 +154,9 @@ export function pack(species: SpeciesSummary[], arrangement: Arrangement, trueSi
         pose: bx.pose,
         w: bx.bw,
         h: bx.bh,
-        x: cx * CELL - bx.bw / 2,
-        y: cy * CELL - bx.bh / 2,
+        // centred in the cells it reserved
+        x: (cx - (fw >> 1)) * CELL + (fw * CELL - bx.bw) / 2,
+        y: (cy - (fh >> 1)) * CELL + (fh * CELL - bx.bh) / 2,
         d: cands[spot].d,
         z: b,
       });
@@ -237,7 +239,7 @@ export function Collage({
                 animate={{ opacity: fade, scale: 1, x: left + t.x * s, y: pad + t.y * s, width: t.w * s, height: t.h * s }}
                 exit={reduced ? { opacity: 0, transition: { duration: 0.12 } } : { opacity: 0, scale: 0.6, transition: { type: "spring", bounce: 0, duration: 0.3 } }}
                 transition={{ ...spring, opacity: { duration: 0.25 }, delay: reduced ? 0 : Math.min(0.35, i * 0.006) }}
-                whileHover={reduced ? undefined : { scale: 1.08, opacity: 1, transition: { type: "spring", bounce: 0, duration: 0.25 } }}
+                whileHover={{ opacity: 1, transition: { duration: 0.15 } }}
                 whileTap={{ scale: 0.95 }}
                 className="group absolute left-0 top-0 select-none hover:!z-[600] focus-visible:!z-[600]"
                 style={{ zIndex: selected === t.slug ? 500 : 1 + (layout.tiles.length - t.z) }}
