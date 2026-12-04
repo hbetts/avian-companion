@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { Analytics } from "@vercel/analytics/next";
 
 // Satoshi and Cabinet Grotesk: Indian Type Foundry, free licence (fontshare.com)
 const satoshi = localFont({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         {children}
         <ServiceWorker />
+        <Analytics />
       </body>
     </html>
   );
