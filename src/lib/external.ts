@@ -78,18 +78,31 @@ const commonsFile = (name: string, width?: number) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name.replace(/ /g, "_"))}${width ? `?width=${width}` : ""}`;
 const commonsPage = (name: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name.replace(/ /g, "_"))}`;
 
-type XC = { recordings?: { file: string; rec: string; cnt: string; url: string; lic: string; q: string; type: string }[] };
+type XCRec = { file: string; rec: string; cnt: string; url: string; lic: string; q: string; type: string; length?: string };
+type XC = { recordings?: XCRec[] };
 
-async function xenoCanto(sci: string) {
+/** "1:23" -> 83 seconds */
+const seconds = (len?: string) => (len ?? "").split(":").reduce((t, p) => t * 60 + (Number(p) || 0), 0);
+
+/** A reference recording from xeno-canto; `answered` is false when xeno-canto couldn't be asked. */
+async function xenoCanto(sci: string): Promise<{ answered: boolean; call?: NonNullable<SpeciesMedia["call"]> }> {
   const key = process.env.XC_API_KEY;
-  if (!key) return undefined;
-  const q = `sp:"${sci}" q:A len:5-90`;
-  const data = await json<XC>(`https://xeno-canto.org/api/3/recordings?query=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`);
-  const recs = data?.recordings ?? [];
-  const pick = recs.find((r) => /song|call/i.test(r.type)) ?? recs[0];
-  if (!pick?.file) return undefined;
+  if (!key) return { answered: false };
+  const search = async (quality: string) => {
+    const q = `sp:"${sci}" q:${quality}`;
+    const data = await json<XC>(`https://xeno-canto.org/api/3/recordings?query=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`);
+    return data && Array.isArray(data.recordings) ? data.recordings : null;
+  };
+  // the best-rated recordings first, then good ones for birds with none rated A
+  let recs = await search("A");
+  if (recs === null) return { answered: false };
+  if (!recs.length) recs = (await search("B")) ?? [];
+  // a song or call of 5 to 90 seconds plays well here; anything else only if that's all there is
+  const fits = (r: XCRec) => seconds(r.length) >= 5 && seconds(r.length) <= 90;
+  const pick = recs.find((r) => /song|call/i.test(r.type) && fits(r)) ?? recs.find(fits) ?? recs[0];
+  if (!pick?.file) return { answered: true };
   const page = pick.url.startsWith("//") ? `https:${pick.url}` : pick.url;
-  return { url: pick.file.startsWith("//") ? `https:${pick.file}` : pick.file, credit: `${pick.rec} · xeno-canto (${pick.cnt})`, source: "xeno-canto" as const, page };
+  return { answered: true, call: { url: pick.file.startsWith("//") ? `https:${pick.file}` : pick.file, credit: `${pick.rec} · xeno-canto (${pick.cnt})`, source: "xeno-canto", page } };
 }
 
 type GbifMatch = { usageKey?: number; matchType?: string; family?: string; order?: string; genus?: string };
@@ -109,8 +122,10 @@ async function gbif(sci: string): Promise<SpeciesMedia["gbif"] | undefined> {
 export async function speciesMedia(slug: string, sci: string, com: string): Promise<SpeciesMedia> {
   const key = `meta/${slug}.json`;
   const cached = await getJSON<SpeciesMedia>(key);
-  // entries cached before the GBIF map existed are refreshed
-  if (cached && cached.gbif !== undefined && Date.now() - new Date(cached.fetched).getTime() < TTL_MS) return cached;
+  // entries cached before the GBIF map existed are refreshed, and so are ones
+  // fetched before there was a xeno-canto key, so a new key works at once
+  const stale = cached?.gbif === undefined || (!!process.env.XC_API_KEY && !cached?.xc);
+  if (cached && !stale && Date.now() - new Date(cached.fetched).getTime() < TTL_MS) return cached;
 
   const [wiki, claims, xc, gb] = await Promise.all([wikipedia(sci, com), wikidata(sci), xenoCanto(sci), gbif(sci)]);
   const rangeFile = claimStr(claims, "P181");
@@ -133,11 +148,12 @@ export async function speciesMedia(slug: string, sci: string, com: string): Prom
 
   const media: SpeciesMedia = {
     fetched: new Date().toISOString(),
+    ...(xc.answered ? { xc: true } : {}),
     ...(wiki ? { wikipedia: wiki } : {}),
     ...(gb ? { gbif: gb } : {}),
     ...(rangeFile ? { rangeMap: { url: commonsFile(rangeFile, 1000), page: commonsPage(rangeFile), credit: "Wikimedia Commons" } } : {}),
-    ...(xc
-      ? { call: xc }
+    ...(xc.call
+      ? { call: xc.call }
       : audioFile
         ? { call: { url: commonsFile(audioFile), credit: "Wikimedia Commons", source: "wikimedia" as const, page: commonsPage(audioFile) } }
         : {}),

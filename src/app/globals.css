@@ -11,7 +11,9 @@
   --surface-2: #e2ded5;
   --ink: #1e1e24;
   --muted: #5f5f69;
-  --faint: #8b8b94;
+  --faint: #65656e; /* 4.7:1 on --surface: still readable for small hints */
+  /* the field-guide range map */
+  --map-sea: #dde7eb; --map-land: #ffffff; --map-land-2: #efede7; --map-line: #6f6f78;
   --line: #857f74;
   --hairline: #dedad2;
   --accent: #92140c;
@@ -37,7 +39,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #1e1e24; --surface: #28282f; --surface-2: #32323a;
-    --ink: #fff; --muted: #a9a9b2; --faint: #7c7c86; --line: #76767f; --hairline: #3d3d45;
+    --ink: #fff; --muted: #a9a9b2; --faint: #9a9aa4; --line: #76767f; --hairline: #3d3d45;
+    --map-sea: #1f2c33; --map-land: #3a3a42; --map-land-2: #2e2e35; --map-line: #8e8e98;
     --accent: #f06a5f; --accent-ink: #1e1e24; --accent-soft: rgba(240, 106, 95, 0.12);
     --glass: rgba(30, 30, 36, 0.78);
     --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -50,7 +53,8 @@
 }
 :root[data-theme="dark"] {
   --paper: #1e1e24; --surface: #28282f; --surface-2: #32323a;
-  --ink: #fff; --muted: #a9a9b2; --faint: #7c7c86; --line: #76767f; --hairline: #3d3d45;
+  --ink: #fff; --muted: #a9a9b2; --faint: #9a9aa4; --line: #76767f; --hairline: #3d3d45;
+  --map-sea: #1f2c33; --map-land: #3a3a42; --map-land-2: #2e2e35; --map-line: #8e8e98;
   --accent: #f06a5f; --accent-ink: #1e1e24; --accent-soft: rgba(240, 106, 95, 0.12);
   --glass: rgba(30, 30, 36, 0.78);
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -96,14 +100,14 @@ body {
 .title { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
 .mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); font-weight: 500;
 }
 .sci { font-style: italic; color: var(--muted); }
@@ -159,11 +163,40 @@ body {
 }
 .chip:hover { background: var(--surface-2); }
 .chip:active { transform: scale(0.97); }
-.chip .n { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chip .n { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .chip[aria-pressed="true"] .n { color: inherit; opacity: 0.75; }
 
 button, [role="button"], summary { cursor: pointer; }
+button, a, [role="button"] { touch-action: manipulation; }
+
+/* Fingers need room: on touch screens every control is at least 44px across
+   (the look stays the same; only the hit area grows). */
+@media (pointer: coarse) {
+  .btn, .tap { min-height: 44px; min-width: 44px; }
+  .chip { min-height: 40px; }
+}
+
+/* Side padding that also clears a phone's notch in landscape (viewport-fit=cover) */
+.safe-x {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+@media (min-width: 640px) {
+  .safe-x {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+/* the range on the map fades in rather than popping */
+.range-fade { animation: range-in 400ms ease-out both; }
+@keyframes range-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .range-fade { animation: none; } }
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 9px; background: var(--ink); color: var(--paper); font-weight: 600; }
+.skip-link:focus { top: 10px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
 @media (prefers-reduced-transparency: reduce) {

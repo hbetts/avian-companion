@@ -31,13 +31,24 @@ export function speciesBySlug(slug: string): Species | undefined {
   return bySlug.get(slug);
 }
 
+/**
+ * British spelling for a name that isn't on the list (the list itself already
+ * holds IOC names): BirdNET reports eBird names such as "Gray Heron".
+ */
+export function ukSpelling(name: string): string {
+  return name
+    .replace(/\bGray/g, "Grey")
+    .replace(/\bgray/g, "grey")
+    .replace(/olor(ed)?\b/g, (_, ed) => `olour${ed ?? ""}`);
+}
+
 /** Names, slug and art for a bird, with a generic entry for species outside the Uganda list. */
 export function describe(sci: string, com?: string) {
   const s = speciesBySci(sci);
   return {
     ...traitsOf(s),
     sci,
-    com: s?.com ?? com ?? sci,
+    com: s?.com ?? (com ? ukSpelling(com) : sci),
     slug: s?.slug ?? slugify(sci),
     rank: s?.rank ?? 9999,
     art: s?.art ?? {},

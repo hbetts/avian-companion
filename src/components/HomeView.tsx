@@ -101,7 +101,7 @@ export function HomeView() {
   return (
     <>
       <Header />
-      <main className="relative mx-auto w-full max-w-[1180px] px-5 sm:px-8 pb-10 flex-1">
+      <main id="main" className="relative mx-auto w-full max-w-[1180px] safe-x pb-10 flex-1">
         {/* hero */}
         <section className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-9 sm:pt-12 pb-6">
           <div className="min-w-0">
@@ -213,10 +213,10 @@ export function HomeView() {
         )}
 
         {shown?.rhythm && (
-          <section className="card mt-10 px-4 sm:px-5 pt-4 pb-2">
+          <section className="card mt-10 px-4 sm:px-5 pt-4 pb-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 mb-1 px-1">
               <h2 className="title text-lg">Today&apos;s rhythm</h2>
-              <span className="mono" style={{ color: "var(--muted)" }}>calls per half hour, over last week&apos;s average</span>
+              <span className="mono" style={{ color: "var(--muted)" }}>Calls per hour</span>
             </div>
             <Rhythm data={shown.rhythm} />
           </section>
@@ -225,12 +225,12 @@ export function HomeView() {
         <footer className="mt-10 pt-5 border-t hairline text-[12px] leading-relaxed flex flex-wrap gap-x-6 gap-y-1" style={{ color: "var(--muted)" }}>
           <span>
             Bird stickers:{" "}
-            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="underline underline-offset-2 inline-block py-3 -my-3">
               huashu-bird-sticker by Huashu
             </a>
             , CC BY 4.0
           </span>
-          <span>Names and families: AviList 2026 · Weights: AVONET · Status: BirdLife / IUCN Red List</span>
+          <span>Names and families: IOC World Bird List · Weights: AVONET · Status: BirdLife / IUCN Red List</span>
           <span>Calls identified by BirdNET</span>
         </footer>
       </main>
@@ -243,7 +243,7 @@ export function HomeView() {
 
 function Pill({ children, onClear }: { children: React.ReactNode; onClear: () => void }) {
   return (
-    <button type="button" onClick={onClear} className="chip !h-7 ml-1" aria-label={`Remove filter: ${children}`}>
+    <button type="button" onClick={onClear} className="chip tap !h-7 ml-1" aria-label={`Remove filter: ${children}`}>
       {children} <span aria-hidden style={{ color: "var(--muted)" }}>×</span>
     </button>
   );

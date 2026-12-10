@@ -221,19 +221,50 @@ export function Collage({
   const fadeEdge = layout.tiles.length > 40;
   const spring = reduced ? { duration: 0.15 } : { type: "spring" as const, bounce: 0, duration: 0.55 };
 
+  // Small birds are small targets on a phone. A tap that lands between birds
+  // picks the nearest one within reach, so nobody has to aim at a 20px sunbird.
+  const REACH = 30;
+  const tapNear = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return; // a bird was hit directly
+    const box = e.currentTarget.getBoundingClientRect();
+    const px = e.clientX - box.left, py = e.clientY - box.top;
+    let best: string | null = null, bestD = REACH;
+    for (const t of layout.tiles) {
+      // distance from the tap to the bird's box (0 inside it)
+      const x0 = left + t.x * s, y0 = pad + t.y * s, x1 = x0 + t.w * s, y1 = y0 + t.h * s;
+      const d = Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(y0 - py, 0, py - y1));
+      if (d < bestD) {
+        best = t.slug;
+        bestD = d;
+      }
+    }
+    const btn = best ? e.currentTarget.querySelector<HTMLElement>(`[data-slug="${best}"]`) : null;
+    if (best && btn) onSelect(best, btn.getBoundingClientRect());
+  };
+
   return (
     // isolate: the birds' z-indexes (up to 600 on hover) only order them among themselves,
-    // so the header, toolbar panels and bird card always stay on top of the collage
-    <div ref={ref} className="relative isolate w-full" style={{ height: W ? H + pad * 2 : 360, transition: reduced ? undefined : "height 400ms cubic-bezier(.16,1,.3,1)" }}>
+    // so the header, toolbar panels and bird card always stay on top of the collage.
+    // overflow-x clip: a name label under a bird at the edge must never widen the page.
+    <div
+      ref={ref}
+      onClick={tapNear}
+      className="relative isolate w-full overflow-x-clip"
+      style={{ height: W ? H + pad * 2 : 360, transition: reduced ? undefined : "height 400ms cubic-bezier(.16,1,.3,1)", touchAction: "manipulation" }}
+    >
       <AnimatePresence initial={false}>
         {W > 0 &&
           layout.tiles.map((t, i) => {
             const u = dMax ? t.d / dMax : 0;
             const fade = fadeEdge ? 1 - 0.55 * Math.min(1, Math.max(0, (u - 0.8) / 0.2)) ** 1.5 : 1;
             const name = sciNames ? t.sci : t.com;
+            // keep the name label inside the collage: birds near an edge hang it inwards
+            const cx = left + (t.x + t.w / 2) * s;
+            const labelSide = cx < 90 ? "left-0" : cx > W - 90 ? "right-0" : "left-1/2 -translate-x-1/2";
             return (
               <motion.button
                 key={t.slug}
+                data-slug={t.slug}
                 type="button"
                 aria-label={`${t.com}, heard ${t.n} ${t.n === 1 ? "time" : "times"}`}
                 onClick={(e) => onSelect(t.slug, e.currentTarget.getBoundingClientRect())}
@@ -248,7 +279,7 @@ export function Collage({
               >
                 <BirdArt species={t} pose={t.pose} eager={i < 80} />
                 <span
-                  className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 mt-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[12px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"
+                  className={`pointer-events-none absolute top-full ${labelSide} mt-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[12px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150`}
                   style={{ background: "var(--ink)", color: "var(--paper)", fontStyle: sciNames ? "italic" : undefined }}
                 >
                   {name}

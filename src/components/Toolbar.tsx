@@ -136,7 +136,7 @@ export function Toolbar({
                 }}
                 placeholder="Search birds, families…"
                 aria-label="Search birds"
-                className="flex-1 min-w-0 bg-transparent outline-none text-[15px] h-10 px-1"
+                className="flex-1 min-w-0 bg-transparent outline-none text-[16px] h-10 px-1"
               />
               <button
                 type="button"
@@ -173,7 +173,7 @@ export function Toolbar({
                             setPref("sort", s.value);
                             close();
                           }}
-                          className="w-full text-left px-3 h-9 rounded-[8px] text-[14px] flex items-center justify-between hover:bg-[var(--surface)]"
+                          className="tap w-full text-left px-3 h-9 rounded-[8px] text-[14px] flex items-center justify-between hover:bg-[var(--surface)]"
                           style={{ color: prefs.sort === s.value ? "var(--accent)" : "var(--ink)", fontWeight: prefs.sort === s.value ? 700 : 500 }}
                         >
                           {s.label}
@@ -281,7 +281,7 @@ export function Toolbar({
           {filtersActive && (
             <button
               type="button"
-              className="text-[13px] font-medium hover:underline"
+              className="tap inline-flex items-center justify-center px-2 text-[13px] font-medium hover:underline"
               onClick={() => {
                 onRange("all");
                 onStatuses([]);

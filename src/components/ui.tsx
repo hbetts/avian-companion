@@ -66,7 +66,7 @@ export const IUCN: Record<string, { label: string; bg: string; fg: string }> = {
   EW: { label: "Extinct in the Wild", bg: "#542344", fg: "#fff" },
   EX: { label: "Extinct", bg: "#000", fg: "#fff" },
   DD: { label: "Data Deficient", bg: "#d1d1c6", fg: "#2c2c28" },
-  NE: { label: "Not evaluated", bg: "#bdbab2", fg: "#2c2c28" },
+  NE: { label: "Not Evaluated", bg: "#bdbab2", fg: "#2c2c28" },
 };
 export const IUCN_ORDER = ["CR", "EN", "VU", "NT", "LC", "DD", "NE"];
 
@@ -77,10 +77,12 @@ export function StatusBadge({ code, full = false }: { code?: string; full?: bool
     <span className="inline-flex items-center gap-1.5" title={s.label}>
       <span
         className="inline-flex items-center justify-center rounded-full font-bold"
-        style={{ background: s.bg, color: s.fg, fontSize: 10, height: 18, minWidth: 26, padding: "0 6px", letterSpacing: "0.02em" }}
+        style={{ background: s.bg, color: s.fg, fontSize: 11, height: 19, minWidth: 27, padding: "0 6px", letterSpacing: "0.02em" }}
+        aria-hidden
       >
         {c}
       </span>
+      {!full && <span className="sr-only">{s.label}</span>}
       {full && <span className="text-[13px]">{s.label}</span>}
     </span>
   );
@@ -141,7 +143,7 @@ export function Segmented<T extends string>({
             aria-label={o.title}
             onPointerDown={() => onChange(o.value)}
             onClick={() => onChange(o.value)}
-            className="relative px-2.5 h-8 min-w-9 rounded-[7px] text-[13px] font-medium flex items-center justify-center"
+            className="tap relative px-2.5 h-8 min-w-9 rounded-[7px] text-[13px] font-medium flex items-center justify-center"
             style={{ color: on ? "var(--ink)" : "var(--muted)" }}
           >
             {on && (

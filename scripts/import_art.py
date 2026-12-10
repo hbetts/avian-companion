@@ -32,6 +32,7 @@ EXTRA = ROOT / "extra_species.txt"                     # other birds BirdNET may
 OUT = HERE / "public" / "birds"
 ICONS = HERE / "public" / "icons"
 DATA = HERE / "src" / "data" / "species.json"
+UK_NAMES = HERE / "scripts" / "ioc_names.json"         # British (IOC) names; scripts/ioc_names.py
 MAX_SIDE = 640
 
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -166,6 +167,8 @@ def main() -> int:
             rows.append((sci, com))
     OUT.mkdir(parents=True, exist_ok=True)
     traits = load_traits()
+    # British (IOC) bird and family names, built by scripts/ioc_names.py
+    uk = json.loads(UK_NAMES.read_text(encoding="utf-8")) if UK_NAMES.exists() else {"species": {}, "families": {}}
     species, made, kept, missing, stickered = [], 0, 0, 0, 0
     for rank, (sci, com) in enumerate(rows, 1):
         s = slug(sci)
@@ -191,7 +194,10 @@ def main() -> int:
                 stale.unlink()  # e.g. an old painting, left over from before stickers only
         if not art:
             missing += 1
-        species.append({"sci": sci, "com": com, "slug": s, "rank": rank, "art": art, **traits.get(s, {})})
+        t = dict(traits.get(s, {}))
+        if t.get("family") in uk["families"]:
+            t["familyEn"] = uk["families"][t["family"]]
+        species.append({"sci": sci, "com": uk["species"].get(sci, com), "slug": s, "rank": rank, "art": art, **t})
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps({"tz": "Africa/Kampala", "species": species}, ensure_ascii=False, indent=0), encoding="utf-8")
     icons()

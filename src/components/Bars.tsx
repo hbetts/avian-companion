@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 /**
  * A small single-series bar chart: thin ink bars with a 2px gap and rounded
@@ -21,7 +21,15 @@ export function Bars({
   format?: (v: number) => string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const id = useId();
+  // a finger has no "leave": after a tap the reading lingers a few seconds
+  const enter = (i: number, e: React.PointerEvent) => {
+    setHover(i);
+    clearTimeout(timer.current);
+    if (e.pointerType !== "mouse") timer.current = setTimeout(() => setHover(null), 3000);
+  };
   const n = values.length;
   const max = Math.max(1, ...values);
   const W = 100;
@@ -42,7 +50,7 @@ export function Bars({
             const active = hover === i;
             return (
               <g key={i}>
-                <rect x={x} y={0} width={bw} height={plotH} fill="transparent" onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} />
+                <rect x={x} y={0} width={bw} height={plotH} fill="transparent" onPointerEnter={(e) => enter(i, e)} onPointerDown={(e) => enter(i, e)} onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)} />
                 {v > 0 ? (
                   <rect x={x} y={plotH - h} width={bw} height={h} rx={Math.min(1, bw / 2)} fill={active ? "var(--ink)" : "var(--bar)"} opacity={active ? 1 : 0.85} style={{ pointerEvents: "none" }} />
                 ) : (
@@ -52,15 +60,26 @@ export function Bars({
             );
           })}
         </svg>
-        <div className="absolute inset-x-0 bottom-0 flex justify-between text-[11px] tabular-nums" style={{ color: "var(--ink-soft)" }}>
-          {labels.map((l, i) => (i % tickEvery === 0 || (i === n - 1 && (n - 1) % tickEvery > tickEvery / 2) ? <span key={i} className="absolute" style={{ left: `${(i / n) * 100}%`, transform: i === n - 1 ? "translateX(-100%)" : undefined }}>{l}</span> : null))}
+        <div className="absolute inset-x-0 bottom-0 flex justify-between text-[12px] tabular-nums" style={{ color: "var(--ink-soft)" }}>
+          {labels.map((l, i) => {
+            const tick = i % tickEvery === 0;
+            // the closing label only where there's room for it beside the last tick (not on a phone)
+            const end = !tick && i === n - 1 && (n - 1) % tickEvery > tickEvery / 2;
+            if (!tick && !end) return null;
+            return (
+              <span key={i} className={`absolute ${end ? "hidden sm:inline" : ""}`} style={{ left: `${(end ? 1 : i / n) * 100}%`, transform: end ? "translateX(-100%)" : undefined }}>
+                {l}
+              </span>
+            );
+          })}
         </div>
         {hover !== null && values[hover] > 0 && (
           <div
             className="absolute -top-1 text-xs px-2 py-1 rounded-md pointer-events-none whitespace-nowrap"
             style={{
               left: `${((hover + 0.5) / n) * 100}%`,
-              transform: "translate(-50%, -100%)",
+              // keep the tooltip inside the chart at either end
+              transform: `translate(${hover < n * 0.15 ? "-12%" : hover > n * 0.85 ? "-88%" : "-50%"}, -100%)`,
               background: "var(--ink)",
               color: "var(--paper)",
             }}
@@ -70,7 +89,7 @@ export function Bars({
         )}
         {empty && (
           <div className="absolute inset-0 flex items-center justify-center text-sm" style={{ color: "var(--ink-soft)" }}>
-            nothing yet
+            Nothing heard yet
           </div>
         )}
       </div>

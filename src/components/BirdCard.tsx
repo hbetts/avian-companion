@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { SpeciesSummary } from "@/lib/model";
 import { relTime } from "@/lib/format";
 import { BirdArt } from "./BirdArt";
-import { Icon, StatusBadge } from "./ui";
+import { Icon, IUCN, StatusBadge } from "./ui";
 
 const TZ = process.env.NEXT_PUBLIC_STATION_TZ || "Africa/Kampala";
 export const STICKER_CREDIT = "https://github.com/alchaincyf/huashu-bird-sticker";
@@ -72,6 +72,24 @@ export function BirdCard({
     setPos({ left: left + sx, top: top + sy, origin });
   }, [target, bird]);
 
+  // Focus moves into the card when it opens, so screen readers announce it and
+  // Tab reaches its buttons; it goes back to the bird that opened it on close.
+  const slug = target?.slug;
+  useEffect(() => {
+    if (!slug) return;
+    // the bird that opened the card (phones don't focus a tapped button, so find it by slug)
+    const opener =
+      document.querySelector<HTMLElement>(`[data-slug="${slug}"]`) ??
+      (document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null);
+    const raf = requestAnimationFrame(() => ref.current?.focus({ preventScroll: true }));
+    const card = ref;
+    return () => {
+      cancelAnimationFrame(raf);
+      const a = document.activeElement;
+      if (opener?.isConnected && (!a || a === document.body || card.current?.contains(a))) opener.focus({ preventScroll: true });
+    };
+  }, [slug]);
+
   useEffect(() => {
     if (!target) return;
     const down = (e: PointerEvent) => {
@@ -101,7 +119,8 @@ export function BirdCard({
           ref={ref}
           role="dialog"
           aria-label={bird.com}
-          className="popover absolute z-[25] overflow-hidden"
+          tabIndex={-1}
+          className="popover absolute z-[25] overflow-hidden focus:outline-none"
           style={{ width: CARD_W, left: pos?.left ?? -9999, top: pos?.top ?? 0, transformOrigin: pos?.origin ?? "center" }}
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -112,6 +131,15 @@ export function BirdCard({
             <div style={{ height: 170 }}>
               <BirdArt species={bird} pose={bird.art.best ?? "perched"} eager />
             </div>
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="tap absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center"
+            style={{ background: "var(--surface)", color: "var(--muted)" }}
+          >
+            <Icon.close size={14} />
           </button>
           <div className="px-4 pb-3">
             <div className="flex items-baseline justify-between gap-3">
@@ -126,6 +154,9 @@ export function BirdCard({
               <div className="flex justify-between gap-2"><dt>First heard</dt><dd style={{ color: "var(--ink)" }}>{fmtMonoDate(bird.since ?? bird.first)}</dd></div>
               <div className="flex justify-between gap-2"><dt>Last heard</dt><dd style={{ color: "var(--ink)" }}>{relTime(bird.last).toUpperCase()}</dd></div>
               <div className="flex justify-between gap-2"><dt>Calls</dt><dd style={{ color: "var(--ink)" }}>{bird.n.toLocaleString()}</dd></div>
+              {bird.iucn && IUCN[bird.iucn] && (
+                <div className="flex justify-between gap-2"><dt>Status</dt><dd style={{ color: "var(--ink)" }}>{IUCN[bird.iucn].label}</dd></div>
+              )}
             </dl>
             {(bird.familyEn || bird.orderEn) && (
               <p className="text-[12px] mt-2.5 leading-snug" style={{ color: "var(--muted)" }}>
@@ -134,10 +165,10 @@ export function BirdCard({
             )}
           </div>
           <div className="flex items-center justify-between px-2 pb-2">
-            <button type="button" onClick={() => onOpen(bird.slug)} className="btn !h-9 !px-3" style={{ color: "var(--accent)" }}>
+            <button type="button" onClick={() => onOpen(bird.slug)} className="btn !px-3" style={{ color: "var(--accent)" }}>
               Sounds, map &amp; more <Icon.arrow size={14} />
             </button>
-            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="text-[11px] underline underline-offset-2 px-2 inline-flex items-center gap-1" style={{ color: "var(--muted)" }}>
+            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="tap text-[12px] underline underline-offset-2 px-2 inline-flex items-center gap-1" style={{ color: "var(--muted)" }}>
               Illustration <Icon.external size={10} />
             </a>
           </div>

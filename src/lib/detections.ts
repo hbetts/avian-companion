@@ -370,6 +370,15 @@ export async function speciesDetail(slug: string): Promise<SpeciesDetail | null>
     daysHeard,
     daysTotal,
     rarity,
-    ...(index.station ? { station: index.station } : {}),
+    ...(index.station ? { station: publicStation(index.station) } : {}),
   };
+}
+
+/**
+ * The frame's place for the public site: one decimal (about 11 km), enough to
+ * pin it on a map of Africa without giving away the house.
+ */
+function publicStation(s: NonNullable<IndexFile["station"]>): NonNullable<IndexFile["station"]> {
+  const round = (v?: number) => (v === undefined ? undefined : Math.round(v * 10) / 10);
+  return { ...(s.name ? { name: s.name } : {}), ...(s.lat !== undefined ? { lat: round(s.lat) } : {}), ...(s.lon !== undefined ? { lon: round(s.lon) } : {}) };
 }

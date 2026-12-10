@@ -112,7 +112,7 @@ export function NotifyButton({ variant = "icon" }: { variant?: "icon" | "primary
   return (
     <div ref={wrap} className="relative">
       {variant === "primary" ? (
-        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="btn-primary">
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="btn-primary tap">
           {on ? "Alerts on" : "New bird alerts"}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />

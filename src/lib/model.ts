@@ -140,6 +140,7 @@ export type SpeciesDetail = Traits & {
 
 export type SpeciesMedia = {
   fetched: string;
+  xc?: boolean; // xeno-canto answered when this was fetched (so a new XC_API_KEY refreshes older entries)
   wikipedia?: { title: string; url: string; extract: string; thumb?: string };
   rangeMap?: { url: string; page: string; credit?: string };
   gbif?: { key: number; family?: string; order?: string; genus?: string };

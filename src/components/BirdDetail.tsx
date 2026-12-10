@@ -12,6 +12,7 @@ const fmtLongDate = (iso: string) =>
 import { AudioPlayer } from "./AudioPlayer";
 import { Bars } from "./Bars";
 import { RangeMap } from "./RangeMap";
+import { useMediaQuery } from "./usePolling";
 
 type Seed = Pick<SpeciesSummary, "sci" | "com" | "slug" | "art"> & Partial<SpeciesSummary>;
 type Pose = "perched" | "flight";
@@ -27,6 +28,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   const [missing, setMissing] = useState(false);
   const [pose, setPose] = useState<Pose | null>(null);
   const reduced = useReducedMotion();
+  const twoCols = useMediaQuery("(min-width: 1024px)");
 
   // the parent keys this component by slug, so state starts fresh for each bird
   useEffect(() => {
@@ -59,9 +61,9 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   const station = detail?.station?.lat !== undefined && detail.station.lon !== undefined ? { lat: detail.station.lat, lon: detail.station.lon, name: detail.station.name } : undefined;
 
   const hero = (
-    <div className="card relative overflow-hidden" style={{ minHeight: wide ? 420 : 280 }}>
+    <div className="card relative overflow-hidden">
       <div className="bird-hero absolute inset-0" aria-hidden />
-      <div className="relative flex items-center justify-center p-8" style={{ height: wide ? 440 : 290 }}>
+      <div className="relative flex items-center justify-center p-8" style={{ height: wide && twoCols ? 440 : wide ? 340 : 290 }}>
         <motion.div
           key={shownPose}
           initial={reduced || !pose ? false : { opacity: 0, scale: 0.94 }}
@@ -83,7 +85,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
               aria-checked={shownPose === p}
               aria-label={p === "perched" ? "Perched" : "In flight"}
               onClick={() => setPose(p)}
-              className="pressable relative w-9 h-9 rounded-full flex items-center justify-center"
+              className="pressable tap relative w-9 h-9 rounded-full flex items-center justify-center"
               style={{ color: shownPose === p ? "var(--paper)" : "var(--ink-2)" }}
             >
               {shownPose === p && <motion.span layoutId={`pose-pill-${slug}`} className="absolute inset-0 rounded-full" style={{ background: "var(--ink)" }} transition={{ type: "spring", bounce: 0, duration: 0.35 }} />}
@@ -101,7 +103,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
       {media && (
         <div className="absolute right-3 bottom-3 flex gap-2">
           {[link("Wikipedia"), link("eBird")].filter(Boolean).map((l) => (
-            <a key={l!.url} href={l!.url} target="_blank" rel="noreferrer" className="pressable text-xs px-3 py-1.5 rounded-full" style={{ background: "var(--paper-3)", color: "var(--ink-2)" }}>
+            <a key={l!.url} href={l!.url} target="_blank" rel="noreferrer" className="pressable tap inline-flex items-center justify-center text-xs px-3 py-1.5 rounded-full" style={{ background: "var(--paper-3)", color: "var(--ink-2)" }}>
               {l!.label} ↗
             </a>
           ))}
@@ -164,7 +166,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
         <Fact label="Here" value={detail ? detail.rarity : "…"} />
       </dl>
       {media?.wikipedia && (
-        <a href={media.wikipedia.url} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2 mt-3 inline-block">
+        <a href={media.wikipedia.url} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2 inline-block pt-3 pb-2 -mb-2">
           Read more on Wikipedia
         </a>
       )}
@@ -183,10 +185,10 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
         <div>
           {recSlot(bestRec && todayRec?.url === bestRec.url ? "Best ever · heard today" : "Best ever")}
           {bestRec ? (
-            <AudioPlayer src={bestRec.url} title={`Heard at the window · ${fmtDateTime(bestRec.at)}`} credit={`Recorded by the frame · ${recSure(bestRec)}`} />
+            <AudioPlayer src={bestRec.url} title={`Heard in the garden · ${fmtDateTime(bestRec.at)}`} credit={`Recorded by the frame · ${recSure(bestRec)}`} />
           ) : (
             <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
-              {detail ? "No recording from the window has been uploaded for this bird yet." : "Looking for recordings…"}
+              {detail ? "No recording from the garden has been uploaded for this bird yet." : "Looking for recordings…"}
             </p>
           )}
         </div>
@@ -194,35 +196,32 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
           <div>
             {recSlot("Today's best")}
             {todayRec ? (
-              <AudioPlayer src={todayRec.url} title={`Heard at the window · ${fmtDateTime(todayRec.at)}`} credit={`Recorded by the frame · ${recSure(todayRec)}`} />
+              <AudioPlayer src={todayRec.url} title={`Heard in the garden · ${fmtDateTime(todayRec.at)}`} credit={`Recorded by the frame · ${recSure(todayRec)}`} />
             ) : (
               <p className="text-sm" style={{ color: "var(--ink-soft)" }}>Not recorded today yet.</p>
             )}
           </div>
         )}
-        <div>
-          {recSlot("Reference")}
-          {media?.call ? (
+        {media?.call ? (
+          <div>
+            {recSlot("Reference")}
             <AudioPlayer src={media.call.url} title="What this bird sounds like" credit={media.call.credit} href={media.call.page} />
-          ) : media ? (
-            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
-              No reference recording found.{" "}
-              {link("xeno-canto") && (
-                <a className="underline" href={link("xeno-canto")!.url} target="_blank" rel="noreferrer">
-                  Listen on xeno-canto
-                </a>
-              )}
-            </p>
-          ) : (
-            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>Looking for one…</p>
-          )}
-        </div>
+          </div>
+        ) : (
+          // no reference clip of our own (xeno-canto needs a key): point to the library instead
+          media &&
+          link("xeno-canto") && (
+            <a className="tap inline-flex items-center gap-1 text-sm underline underline-offset-2" style={{ color: "var(--ink-2)" }} href={link("xeno-canto")!.url} target="_blank" rel="noreferrer">
+              Hear more recordings of this bird on xeno-canto ↗
+            </a>
+          )
+        )}
       </div>
     </Card>
   );
 
   const where = media && (media.gbif || media.rangeMap) && (
-    <Card title="Where it lives" hint={media.gbif ? "sightings, GBIF" : undefined}>
+    <Card title="Where it lives" hint={media.gbif ? "East Africa" : undefined}>
       {media.gbif ? (
         <RangeMap taxonKey={media.gbif.key} station={station} name={bird.com} />
       ) : (
@@ -252,7 +251,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
       <ul className="divide-y hairline -mx-2">
         {media.links.map((l) => (
           <li key={l.url}>
-            <a href={l.url} target="_blank" rel="noreferrer" className="flex items-center justify-between px-2 py-2.5 text-sm rounded-lg hover:bg-black/5 dark:hover:bg-white/5">
+            <a href={l.url} target="_blank" rel="noreferrer" className="flex items-center justify-between px-2 py-2.5 min-h-11 text-sm rounded-lg hover:bg-black/5 dark:hover:bg-white/5">
               <span>{l.label}</span>
               <span aria-hidden style={{ color: "var(--ink-soft)" }}>↗</span>
             </a>
@@ -262,15 +261,18 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
     </Card>
   );
 
-  if (wide) {
+  // Two columns only where there is room; a phone gets the single column below,
+  // in reading order (the bird and its name first, links last), so screen
+  // readers and the eye meet things in the same order.
+  if (wide && twoCols) {
     return (
-      <article className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] px-4 pb-10 pt-2">
-        <div className="space-y-4">
+      <article className="grid gap-4 grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start px-4 pb-10 pt-2">
+        <div className="min-w-0 space-y-4">
           {hero}
           {where}
           {elsewhere}
         </div>
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {title}
           {about}
           {recordings}
@@ -280,7 +282,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
     );
   }
   return (
-    <article className="px-4 pb-10 pt-1 space-y-3">
+    <article className={`px-4 pb-10 ${wide ? "pt-2 space-y-4" : "pt-1 space-y-3"}`}>
       {hero}
       {title}
       {recordings}
@@ -296,7 +298,7 @@ function Stat({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-xl px-3 py-2 text-center" style={{ background: "var(--paper-3)" }}>
       <div className="display text-xl tabular-nums">{typeof value === "number" ? value.toLocaleString() : value}</div>
-      <div className="eyebrow" style={{ fontSize: "0.65rem" }}>{label}</div>
+      <div className="eyebrow">{label}</div>
     </div>
   );
 }

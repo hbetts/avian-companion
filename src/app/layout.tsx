@@ -25,14 +25,23 @@ const cabinet = localFont({
 });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-const station = process.env.NEXT_PUBLIC_STATION_NAME || "the window";
+const description = "Every bird heard in the garden, as a sticker collage.";
+// The address people in Uganda can reach (see cloudflare-proxy); links and previews point here.
+const site = process.env.NEXT_PUBLIC_SITE_URL || "https://bettsbirds.pages.dev";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site),
   title: { default: "Betts’ Birds", template: "%s · Betts’ Birds" },
-  description: `The birds heard near ${station}, as a sticker collage.`,
+  description,
+  applicationName: "Betts’ Birds",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Betts’ Birds", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  // A family site: shared by link, kept out of search results.
+  robots: { index: false, follow: false },
+  openGraph: { type: "website", siteName: "Betts’ Birds", locale: "en_GB", title: "Betts’ Birds", description, url: "/" },
+  twitter: { card: "summary_large_image", title: "Betts’ Birds", description },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -50,7 +59,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${satoshi.variable} ${cabinet.variable} ${mono.variable} h-full`} suppressHydrationWarning>
+    <html lang="en-GB" className={`${satoshi.variable} ${cabinet.variable} ${mono.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

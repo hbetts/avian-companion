@@ -12,12 +12,11 @@ import { usePolling } from "./usePolling";
 export function StatsView() {
   const { data, error } = usePolling<StatsResponse>("/api/stats", 120_000);
   const reduced = useReducedMotion();
-  const station = process.env.NEXT_PUBLIC_STATION_NAME || "the window";
 
   return (
     <>
       <Header />
-      <main className="relative z-10 mx-auto w-full max-w-[1180px] px-5 sm:px-8 pb-12 flex-1">
+      <main id="main" className="relative z-10 mx-auto w-full max-w-[1180px] safe-x pb-12 flex-1">
         <div className="flex items-end justify-between pt-8 sm:pt-10 mb-6 gap-4">
           <div>
             <h1 className="display text-[2.4rem] sm:text-[3rem]">The garden in numbers.</h1>
@@ -41,10 +40,10 @@ export function StatsView() {
               <Tile label="Birds today" value={data.today.species} sub={plural(data.today.detections, "call")} />
               <Tile label="Birds this week" value={data.week.species} sub={plural(data.week.detections, "call")} />
               <Tile label="New this week" value={data.week.newSpecies} sub="never heard before" accent={data.week.newSpecies > 0} />
-              <Tile label="All time" value={data.allTime.species} sub={`${plural(data.allTime.detections, "call")} near ${station}`} />
+              <Tile label="All time" value={data.allTime.species} sub={`${plural(data.allTime.detections, "call")} in the garden`} />
             </section>
 
-            <Panel title="Today's rhythm" hint="calls per hour, over last week's average">
+            <Panel title="Today's rhythm" hint="Calls per hour">
               <Rhythm data={data.rhythm} height={170} />
             </Panel>
 
@@ -82,7 +81,7 @@ export function StatsView() {
                     const max = data.topWeek[0].n;
                     return (
                       <li key={s.sci}>
-                        <Link href={`/bird/${s.slug}`} className="flex items-center gap-3 group">
+                        <Link href={`/bird/${s.slug}`} className="flex items-center gap-3 group min-h-11">
                           <span className="w-5 text-right text-xs tabular-nums" style={{ color: "var(--ink-soft)" }}>{i + 1}</span>
                           <span className="w-10 h-10 relative shrink-0"><BirdArt species={s} /></span>
                           <span className="flex-1 min-w-0">
@@ -104,7 +103,7 @@ export function StatsView() {
                 <ul className="max-h-[420px] overflow-y-auto sheet-scroll divide-y hairline -mx-1">
                   {data.lifeList.map((s) => (
                     <li key={s.sci}>
-                      <Link href={`/bird/${s.slug}`} className="flex items-center gap-3 px-1 py-2 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg">
+                      <Link href={`/bird/${s.slug}`} className="flex items-center gap-3 px-1 py-2 min-h-11 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg">
                         <span className="w-9 h-9 relative shrink-0"><BirdArt species={s} /></span>
                         <span className="flex-1 min-w-0 text-sm">
                           <span className="block truncate">{s.com}</span>
