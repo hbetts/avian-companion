@@ -17,5 +17,5 @@ if (!token) {
   console.error("Need ADMIN_TOKEN");
   process.exit(1);
 }
-const r = await fetch(`${base}/api/ingest`, { method: "DELETE", headers: { authorization: `Bearer ${token}` } });
+const r = await fetch(`${base}/api/ingest`, { method: "DELETE", headers: { authorization: `Bearer ${token}`, "user-agent": "BirdFrame-reset/1.0" } });
 console.log(r.status, await r.text());
