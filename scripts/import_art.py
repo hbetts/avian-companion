@@ -1,11 +1,10 @@
 """Build the web-sized bird artwork and species table for the companion app.
 
-Reads the Uganda species list and, for each bird, its huashu sticker (or, when
-there is none, its cut-out painting), trims it to its outline, shrinks it to
-web size and writes:
+Reads the Uganda species list plus extra_species.txt and, for each bird, its
+huashu sticker, trims it to its outline, shrinks it to web size and writes:
   public/birds/<slug>.webp      perched pose
   public/birds/<slug>-2.webp    flight pose
-  src/data/species.json         every Uganda species, its rank, which art exists,
+  src/data/species.json         every species, its rank, which art exists,
                                 and its order, family, body mass and IUCN status
                                 (from the huashu sticker dataset, AviList 2026)
   public/icons/*.png            app icons: the crowned crane's head
@@ -13,6 +12,8 @@ web size and writes:
 
 Safe to re-run: unchanged sources are skipped. Run it again whenever more
 stickers arrive (flying versions appear as Stickers/<slug>-2.png over time).
+Stickers only: a bird with no sticker gets no picture, never a painting (the
+user's choice, 10 Dec 2026).
 
   python scripts/import_art.py            (from avian-companion; uses ../ paths)
 """
@@ -24,19 +25,13 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent.parent          # avian-companion
 ROOT = HERE.parent                                     # jona-present
 ILLUS = ROOT / "avian-art" / "avian" / "assets" / "illustrations"
-STICKERS = ILLUS / "Stickers"                          # huashu-bird-sticker, CC BY 4.0; preferred
+STICKERS = ILLUS / "Stickers"                          # huashu-bird-sticker, CC BY 4.0; the only art used
 STICKER_DATA = ROOT / "stickers" / "data"              # species.json (AviList + traits), matches.json (slug -> AviList)
-SOURCES = [                                            # paintings, best first: used only where no sticker exists
-    ILLUS / "Uganda",
-    ROOT / "emulator" / "cache" / "cutouts",
-    ROOT / "cutwork",
-    ILLUS,
-]
 SPECIES = ROOT / "uganda_species.txt"
+EXTRA = ROOT / "extra_species.txt"                     # other birds BirdNET may report at Kampala (stickers/kampala_list.py)
 OUT = HERE / "public" / "birds"
 ICONS = HERE / "public" / "icons"
 DATA = HERE / "src" / "data" / "species.json"
-AI_CHECK = ROOT / "review" / "ai_check.json"           # per-bird verdict; "poses" lists the wrong ones (1 perched, 2 flight)
 MAX_SIDE = 640
 
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -50,12 +45,9 @@ def is_cut(p: Path) -> bool:
         return False
 
 
-def find(stem: str, dirs=None) -> Path | None:
-    for d in dirs or SOURCES:
-        p = d / f"{stem}.png"
-        if p.exists() and is_cut(p):
-            return p
-    return None
+def find(stem: str) -> Path | None:
+    p = STICKERS / f"{stem}.png"
+    return p if p.exists() and is_cut(p) else None
 
 
 # Friendly names for orders, in the style of a field guide's contents page
@@ -168,26 +160,19 @@ def icons():
 
 def main() -> int:
     rows = []
-    for line in SPECIES.read_text(encoding="utf-8").splitlines():
+    for line in [l for f in (SPECIES, EXTRA) if f.exists() for l in f.read_text(encoding="utf-8").splitlines()]:
         if "|" in line:
             sci, com = (x.strip() for x in line.split("|", 1))
             rows.append((sci, com))
     OUT.mkdir(parents=True, exist_ok=True)
-    try:
-        checks = json.loads(AI_CHECK.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        checks = {}
     traits = load_traits()
     species, made, kept, missing, stickered = [], 0, 0, 0, 0
     for rank, (sci, com) in enumerate(rows, 1):
         s = slug(sci)
         art = {}
-        # a bird with a sticker shows stickers only (its flying sticker when one exists), never a painting beside it
-        sticker = find(s, [STICKERS])
-        dirs = [STICKERS] if sticker else None
-        stickered += bool(sticker)
+        stickered += bool(find(s))
         for pose, suffix in (("perched", ""), ("flight", "-2")):
-            src = find(s + suffix, dirs)
+            src = find(s + suffix)
             if not src:
                 continue
             dst = OUT / f"{s}{suffix}.webp"
@@ -203,15 +188,9 @@ def main() -> int:
         for pose, suffix in (("perched", ""), ("flight", "-2")):
             stale = OUT / f"{s}{suffix}.webp"
             if pose not in art and stale.exists():
-                stale.unlink()  # e.g. a painting's flight pose, left over once the bird has a sticker
+                stale.unlink()  # e.g. an old painting, left over from before stickers only
         if not art:
             missing += 1
-        # when only one pose was found wrong, the other one is the accurate painting
-        wrong = set(checks.get(s, {}).get("poses") or []) if checks.get(s, {}).get("verdict") != "good" and not sticker else set()
-        if wrong == {1} and "flight" in art:
-            art["best"] = "flight"
-        elif wrong == {2} and "perched" in art:
-            art["best"] = "perched"
         species.append({"sci": sci, "com": com, "slug": s, "rank": rank, "art": art, **traits.get(s, {})})
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps({"tz": "Africa/Kampala", "species": species}, ensure_ascii=False, indent=0), encoding="utf-8")

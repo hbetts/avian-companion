@@ -12112,6 +12112,2074 @@
 "seq": 7189,
 "mass": 18.2,
 "ebird": "rubtit3"
+},
+{
+"sci": "Agapornis fischeri",
+"com": "Fischer's Lovebird",
+"slug": "agapornis-fischeri",
+"rank": 581,
+"art": {
+"perched": {
+"w": 634,
+"h": 640,
+"v": "01f20189"
+}
+},
+"order": "Psittaciformes",
+"orderEn": "Parrots",
+"family": "Psittaculidae",
+"familyEn": "Old World Parrots",
+"seq": 4351,
+"mass": 48.3,
+"iucn": "NT",
+"ebird": "fislov1"
+},
+{
+"sci": "Alaudala somalica",
+"com": "Somali Short-toed Lark",
+"slug": "alaudala-somalica",
+"rank": 582,
+"art": {
+"perched": {
+"w": 640,
+"h": 546,
+"v": "8cf0df5d"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Alaudidae",
+"familyEn": "Larks",
+"seq": 7328,
+"mass": 24.1,
+"iucn": "LC",
+"ebird": "sstlar1"
+},
+{
+"sci": "Anas crecca",
+"com": "Green-winged Teal",
+"slug": "anas-crecca",
+"rank": 583,
+"art": {
+"perched": {
+"w": 640,
+"h": 499,
+"v": "cafb6423"
+}
+},
+"order": "Anseriformes",
+"orderEn": "Waterfowl",
+"family": "Anatidae",
+"familyEn": "Ducks, Swans, and Geese",
+"seq": 225,
+"ebird": "gnwtea"
+},
+{
+"sci": "Apalis alticola",
+"com": "Brown-headed Apalis",
+"slug": "apalis-alticola",
+"rank": 584,
+"art": {
+"perched": {
+"w": 640,
+"h": 453,
+"v": "61bbc2dd"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7412,
+"mass": 12.1,
+"iucn": "LC",
+"ebird": "brhapa1"
+},
+{
+"sci": "Apalis personata",
+"com": "Black-faced Apalis",
+"slug": "apalis-personata",
+"rank": 585,
+"art": {
+"perched": {
+"w": 640,
+"h": 430,
+"v": "3e071af6"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7398,
+"mass": 11.0,
+"iucn": "LC",
+"ebird": "blfapa1"
+},
+{
+"sci": "Aquila heliaca",
+"com": "Imperial Eagle",
+"slug": "aquila-heliaca",
+"rank": 586,
+"art": {
+"perched": {
+"w": 600,
+"h": 640,
+"v": "0ed937f5"
+}
+},
+"order": "Accipitriformes",
+"orderEn": "Hawks and eagles",
+"family": "Accipitridae",
+"familyEn": "Kites, Old World Vultures, Eagles, and Hawks",
+"seq": 3040,
+"mass": 3125.0,
+"iucn": "VU",
+"ebird": "impeag1"
+},
+{
+"sci": "Arizelocichla milanjensis",
+"com": "Stripe-cheeked Greenbul",
+"slug": "arizelocichla-milanjensis",
+"rank": 587,
+"art": {
+"perched": {
+"w": 640,
+"h": 498,
+"v": "f2274fab"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7899,
+"mass": 37.4,
+"iucn": "NT",
+"ebird": "stcgre1"
+},
+{
+"sci": "Batis mixta",
+"com": "Short-tailed Batis",
+"slug": "batis-mixta",
+"rank": 588,
+"art": {
+"perched": {
+"w": 640,
+"h": 573,
+"v": "c2d26b15"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Platysteiridae",
+"familyEn": "Wattle-eyes and Batises",
+"seq": 6409,
+"mass": 12.2,
+"ebird": "shtbat1"
+},
+{
+"sci": "Batis orientalis",
+"com": "Gray-headed Batis",
+"slug": "batis-orientalis",
+"rank": 589,
+"art": {
+"perched": {
+"w": 637,
+"h": 640,
+"v": "123d596c"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Platysteiridae",
+"familyEn": "Wattle-eyes and Batises",
+"seq": 6419,
+"mass": 11.1,
+"iucn": "LC",
+"ebird": "gyhbat1"
+},
+{
+"sci": "Batis perkeo",
+"com": "Pygmy Batis",
+"slug": "batis-perkeo",
+"rank": 590,
+"art": {
+"perched": {
+"w": 617,
+"h": 640,
+"v": "07fb7b92"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Platysteiridae",
+"familyEn": "Wattle-eyes and Batises",
+"seq": 6422,
+"mass": 6.9,
+"iucn": "LC",
+"ebird": "pygbat1"
+},
+{
+"sci": "Bradypterus baboecala",
+"com": "Little Rush Warbler",
+"slug": "bradypterus-baboecala",
+"rank": 591,
+"art": {
+"perched": {
+"w": 640,
+"h": 490,
+"v": "13ad7552"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Locustellidae",
+"familyEn": "Grasshopper Warblers, Grassbirds, and allies",
+"seq": 7638,
+"mass": 12.9,
+"iucn": "LC",
+"ebird": "afbwar1"
+},
+{
+"sci": "Burhinus senegalensis",
+"com": "Senegal Thick-knee",
+"slug": "burhinus-senegalensis",
+"rank": 592,
+"art": {
+"perched": {
+"w": 640,
+"h": 603,
+"v": "3d42b1b8"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Burhinidae",
+"familyEn": "Thick-knees and Stone-curlews",
+"seq": 1344,
+"mass": 326.0,
+"iucn": "LC",
+"ebird": "setkne1"
+},
+{
+"sci": "Bycanistes albotibialis",
+"com": "White-thighed Hornbill",
+"slug": "bycanistes-albotibialis",
+"rank": 593,
+"art": {
+"perched": {
+"w": 594,
+"h": 640,
+"v": "0b1936cb"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3298,
+"mass": 921.0,
+"iucn": "LC",
+"ebird": "whthor1"
+},
+{
+"sci": "Bycanistes brevis",
+"com": "Silvery-cheeked Hornbill",
+"slug": "bycanistes-brevis",
+"rank": 594,
+"art": {
+"perched": {
+"w": 640,
+"h": 575,
+"v": "de8b7e6e"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3295,
+"mass": 1233.0,
+"iucn": "LC",
+"ebird": "sichor1"
+},
+{
+"sci": "Bycanistes bucinator",
+"com": "Trumpeter Hornbill",
+"slug": "bycanistes-bucinator",
+"rank": 595,
+"art": {
+"perched": {
+"w": 640,
+"h": 544,
+"v": "2aa7e5a9"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3299,
+"mass": 639.0,
+"iucn": "LC",
+"ebird": "truhor1"
+},
+{
+"sci": "Bycanistes fistulator",
+"com": "Piping Hornbill",
+"slug": "bycanistes-fistulator",
+"rank": 596,
+"art": {
+"perched": {
+"w": 600,
+"h": 640,
+"v": "11326270"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3300,
+"mass": 508.0,
+"ebird": "piphor1"
+},
+{
+"sci": "Calamonastes stierlingi",
+"com": "Stierling's Wren-Warbler",
+"slug": "calamonastes-stierlingi",
+"rank": 597,
+"art": {
+"perched": {
+"w": 640,
+"h": 415,
+"v": "cba058b9"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7381,
+"mass": 13.0,
+"iucn": "LC",
+"ebird": "miowrw3"
+},
+{
+"sci": "Calendulauda poecilosterna",
+"com": "Pink-breasted Lark",
+"slug": "calendulauda-poecilosterna",
+"rank": 598,
+"art": {
+"perched": {
+"w": 640,
+"h": 455,
+"v": "1fc1fb86"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Alaudidae",
+"familyEn": "Larks",
+"seq": 7260,
+"mass": 24.7,
+"iucn": "LC",
+"ebird": "piblar3"
+},
+{
+"sci": "Camaroptera superciliaris",
+"com": "Yellow-browed Camaroptera",
+"slug": "camaroptera-superciliaris",
+"rank": 599,
+"art": {
+"perched": {
+"w": 640,
+"h": 496,
+"v": "1db029a1"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7384,
+"mass": 9.7,
+"iucn": "LC",
+"ebird": "yebcam1"
+},
+{
+"sci": "Caprimulgus pectoralis",
+"com": "Fiery-necked Nightjar",
+"slug": "caprimulgus-pectoralis",
+"rank": 600,
+"art": {
+"perched": {
+"w": 640,
+"h": 291,
+"v": "cc3b8f4c"
+}
+},
+"order": "Caprimulgiformes",
+"orderEn": "Nightjars",
+"family": "Caprimulgidae",
+"familyEn": "Nightjars and Nighthawks",
+"seq": 2176,
+"mass": 51.4,
+"iucn": "LC",
+"ebird": "finnig1"
+},
+{
+"sci": "Ceratogymna atrata",
+"com": "Black-casqued Hornbill",
+"slug": "ceratogymna-atrata",
+"rank": 601,
+"art": {
+"perched": {
+"w": 640,
+"h": 523,
+"v": "8bfe7adf"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3294,
+"mass": 1195.0,
+"iucn": "NT",
+"ebird": "blchor1"
+},
+{
+"sci": "Ceuthmochares australis",
+"com": "Green Malkoha",
+"slug": "ceuthmochares-australis",
+"rank": 602,
+"art": {
+"perched": {
+"w": 640,
+"h": 633,
+"v": "e0d49a61"
+}
+},
+"order": "Cuculiformes",
+"orderEn": "Cuckoos",
+"family": "Cuculidae",
+"familyEn": "Cuckoos",
+"seq": 679,
+"mass": 65.8,
+"iucn": "LC",
+"ebird": "yellow6"
+},
+{
+"sci": "Charadrius leschenaultii",
+"com": "Greater Sand-Plover",
+"slug": "charadrius-leschenaultii",
+"rank": 603,
+"art": {
+"perched": {
+"w": 640,
+"h": 553,
+"v": "716727f7"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Charadriidae",
+"familyEn": "Plovers and Lapwings",
+"seq": 1419,
+"iucn": "LC",
+"ebird": "grsplo"
+},
+{
+"sci": "Chlorocichla laetissima",
+"com": "Joyful Greenbul",
+"slug": "chlorocichla-laetissima",
+"rank": 604,
+"art": {
+"perched": {
+"w": 640,
+"h": 540,
+"v": "2d31a3b8"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7909,
+"mass": 50.2,
+"iucn": "LC",
+"ebird": "joygre1"
+},
+{
+"sci": "Chlorocichla simplex",
+"com": "Simple Greenbul",
+"slug": "chlorocichla-simplex",
+"rank": 605,
+"art": {
+"perched": {
+"w": 640,
+"h": 554,
+"v": "6d2eec88"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7907,
+"mass": 46.4,
+"iucn": "LC",
+"ebird": "simgre1"
+},
+{
+"sci": "Cinnyris mediocris",
+"com": "Eastern Double-collared Sunbird",
+"slug": "cinnyris-mediocris",
+"rank": 606,
+"art": {
+"perched": {
+"w": 640,
+"h": 491,
+"v": "f2d67d46"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Nectariniidae",
+"familyEn": "Spiderhunters and Sunbirds",
+"seq": 9590,
+"mass": 8.2,
+"iucn": "LC",
+"ebird": "edcsun3"
+},
+{
+"sci": "Cinnyris nectarinioides",
+"com": "Black-bellied Sunbird",
+"slug": "cinnyris-nectarinioides",
+"rank": 607,
+"art": {
+"perched": {
+"w": 640,
+"h": 463,
+"v": "73fdc40c"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Nectariniidae",
+"familyEn": "Spiderhunters and Sunbirds",
+"seq": 9601,
+"mass": 4.8,
+"iucn": "LC",
+"ebird": "bkbsun1"
+},
+{
+"sci": "Cinnyris osea",
+"com": "Palestine Sunbird",
+"slug": "cinnyris-osea",
+"rank": 608,
+"art": {
+"perched": {
+"w": 640,
+"h": 452,
+"v": "b2abe57e"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Nectariniidae",
+"familyEn": "Spiderhunters and Sunbirds",
+"seq": 9607,
+"mass": 7.2,
+"iucn": "LC",
+"ebird": "palsun2"
+},
+{
+"sci": "Cisticola cinereolus",
+"com": "Ashy Cisticola",
+"slug": "cisticola-cinereolus",
+"rank": 609,
+"art": {
+"perched": {
+"w": 640,
+"h": 451,
+"v": "091e529a"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7508,
+"mass": 17.0,
+"iucn": "LC",
+"ebird": "ashcis1"
+},
+{
+"sci": "Cisticola pipiens",
+"com": "Chirping Cisticola",
+"slug": "cisticola-pipiens",
+"rank": 610,
+"art": {
+"perched": {
+"w": 640,
+"h": 542,
+"v": "b320f7c9"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7492,
+"mass": 13.5,
+"iucn": "LC",
+"ebird": "chicis1"
+},
+{
+"sci": "Columba iriditorques",
+"com": "Bronze-naped Pigeon",
+"slug": "columba-iriditorques",
+"rank": 611,
+"art": {
+"perched": {
+"w": 640,
+"h": 542,
+"v": "5fa823f1"
+}
+},
+"order": "Columbiformes",
+"orderEn": "Pigeons and doves",
+"family": "Columbidae",
+"familyEn": "Doves and Pigeons",
+"seq": 913,
+"mass": 126.0,
+"iucn": "LC",
+"ebird": "brnpig1"
+},
+{
+"sci": "Columba livia",
+"com": "Rock Pigeon",
+"slug": "columba-livia",
+"rank": 612,
+"art": {
+"perched": {
+"w": 640,
+"h": 471,
+"v": "cdf50190"
+}
+},
+"order": "Columbiformes",
+"orderEn": "Pigeons and doves",
+"family": "Columbidae",
+"familyEn": "Doves and Pigeons",
+"seq": 941,
+"mass": 354.0,
+"iucn": "LC",
+"ebird": "rocpig"
+},
+{
+"sci": "Corvus rhipidurus",
+"com": "Fan-tailed Raven",
+"slug": "corvus-rhipidurus",
+"rank": 613,
+"art": {
+"perched": {
+"w": 640,
+"h": 519,
+"v": "2ecbcd38"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Corvidae",
+"familyEn": "Crows, Jays, and Magpies",
+"seq": 7041,
+"mass": 611.0,
+"iucn": "LC",
+"ebird": "fatrav1"
+},
+{
+"sci": "Cossypha archeri",
+"com": "Archer's Robin-Chat",
+"slug": "cossypha-archeri",
+"rank": 614,
+"art": {
+"perched": {
+"w": 618,
+"h": 640,
+"v": "e0fbd01c"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Muscicapidae",
+"familyEn": "Chats, Old World Flycatchers, and allies",
+"seq": 9226,
+"mass": 22.8,
+"iucn": "LC",
+"ebird": "arrcha1"
+},
+{
+"sci": "Criniger calurus",
+"com": "Red-tailed Greenbul",
+"slug": "criniger-calurus",
+"rank": 615,
+"art": {
+"perched": {
+"w": 640,
+"h": 556,
+"v": "a220b5b5"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7914,
+"mass": 37.7,
+"iucn": "LC",
+"ebird": "retgre1"
+},
+{
+"sci": "Crithagra buchanani",
+"com": "Southern Grosbeak-Canary",
+"slug": "crithagra-buchanani",
+"rank": 616,
+"art": {
+"perched": {
+"w": 640,
+"h": 508,
+"v": "59eb7bf5"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Fringillidae",
+"familyEn": "Finches, Euphonias, and allies",
+"seq": 10231,
+"mass": 24.0,
+"iucn": "LC",
+"ebird": "sougrc1"
+},
+{
+"sci": "Crithagra hyposticta",
+"com": "Southern Citril",
+"slug": "crithagra-hyposticta",
+"rank": 617,
+"art": {
+"perched": {
+"w": 640,
+"h": 549,
+"v": "4c808527"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Fringillidae",
+"familyEn": "Finches, Euphonias, and allies",
+"seq": 10218,
+"mass": 13.0,
+"iucn": "LC",
+"ebird": "soucit1"
+},
+{
+"sci": "Cuculus rochii",
+"com": "Madagascar Cuckoo",
+"slug": "cuculus-rochii",
+"rank": 618,
+"art": {
+"perched": {
+"w": 640,
+"h": 504,
+"v": "55288c77"
+}
+},
+"order": "Cuculiformes",
+"orderEn": "Cuckoos",
+"family": "Cuculidae",
+"familyEn": "Cuckoos",
+"seq": 773,
+"mass": 62.7,
+"iucn": "LC",
+"ebird": "madcuc1"
+},
+{
+"sci": "Curruca boehmi",
+"com": "Banded Parisoma",
+"slug": "curruca-boehmi",
+"rank": 619,
+"art": {
+"perched": {
+"w": 640,
+"h": 453,
+"v": "002a70eb"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Sylviidae",
+"familyEn": "Sylviid Warblers and allies",
+"seq": 8054,
+"mass": 14.0,
+"iucn": "LC",
+"ebird": "banwar2"
+},
+{
+"sci": "Emberiza striolata",
+"com": "Striolated Bunting",
+"slug": "emberiza-striolata",
+"rank": 620,
+"art": {
+"perched": {
+"w": 640,
+"h": 497,
+"v": "b5646ba8"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Emberizidae",
+"familyEn": "Old World Buntings",
+"seq": 10312,
+"mass": 14.8,
+"iucn": "LC",
+"ebird": "houbun2"
+},
+{
+"sci": "Estrilda melpoda",
+"com": "Orange-cheeked Waxbill",
+"slug": "estrilda-melpoda",
+"rank": 621,
+"art": {
+"perched": {
+"w": 640,
+"h": 422,
+"v": "832ba75b"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Estrildidae",
+"familyEn": "Munias, Parrotfinches, Waxbills, and allies",
+"seq": 9890,
+"mass": 7.6,
+"iucn": "LC",
+"ebird": "orcwax"
+},
+{
+"sci": "Euodice cantans",
+"com": "African Silverbill",
+"slug": "euodice-cantans",
+"rank": 622,
+"art": {
+"perched": {
+"w": 640,
+"h": 488,
+"v": "4db661b7"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Estrildidae",
+"familyEn": "Munias, Parrotfinches, Waxbills, and allies",
+"seq": 9819,
+"mass": 12.0,
+"iucn": "LC",
+"ebird": "afrsil1"
+},
+{
+"sci": "Eurillas ansorgei",
+"com": "Ansorge's Greenbul",
+"slug": "eurillas-ansorgei",
+"rank": 623,
+"art": {
+"perched": {
+"w": 640,
+"h": 496,
+"v": "6fc94e7a"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7920,
+"mass": 18.7,
+"iucn": "LC",
+"ebird": "ansgre1"
+},
+{
+"sci": "Falco amurensis",
+"com": "Amur Falcon",
+"slug": "falco-amurensis",
+"rank": 624,
+"art": {
+"perched": {
+"w": 619,
+"h": 640,
+"v": "0b8645b1"
+}
+},
+"order": "Falconiformes",
+"orderEn": "Falcons",
+"family": "Falconidae",
+"familyEn": "Falcons and Caracaras",
+"seq": 4006,
+"mass": 142.0,
+"iucn": "LC",
+"ebird": "amufal1"
+},
+{
+"sci": "Falco vespertinus",
+"com": "Red-footed Falcon",
+"slug": "falco-vespertinus",
+"rank": 625,
+"art": {
+"perched": {
+"w": 640,
+"h": 616,
+"v": "9765c566"
+}
+},
+"order": "Falconiformes",
+"orderEn": "Falcons",
+"family": "Falconidae",
+"familyEn": "Falcons and Caracaras",
+"seq": 4005,
+"mass": 152.0,
+"iucn": "VU",
+"ebird": "reffal1"
+},
+{
+"sci": "Ficedula hypoleuca",
+"com": "European Pied Flycatcher",
+"slug": "ficedula-hypoleuca",
+"rank": 626,
+"art": {
+"perched": {
+"w": 640,
+"h": 519,
+"v": "14701f44"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Muscicapidae",
+"familyEn": "Chats, Old World Flycatchers, and allies",
+"seq": 9318,
+"mass": 13.8,
+"ebird": "eupfly1"
+},
+{
+"sci": "Fraseria ocreata",
+"com": "African Forest-Flycatcher",
+"slug": "fraseria-ocreata",
+"rank": 627,
+"art": {
+"perched": {
+"w": 640,
+"h": 493,
+"v": "4690c46c"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Muscicapidae",
+"familyEn": "Chats, Old World Flycatchers, and allies",
+"seq": 9103,
+"mass": 35.5,
+"iucn": "LC",
+"ebird": "afffly1"
+},
+{
+"sci": "Geokichla gurneyi",
+"com": "Orange Ground-Thrush",
+"slug": "geokichla-gurneyi",
+"rank": 628,
+"art": {
+"perched": {
+"w": 599,
+"h": 640,
+"v": "f1cdd19a"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Turdidae",
+"familyEn": "Thrushes and allies",
+"seq": 8948,
+"mass": 57.9,
+"iucn": "LC",
+"ebird": "orgthr1"
+},
+{
+"sci": "Geokichla piaggiae",
+"com": "Abyssinian Ground-Thrush",
+"slug": "geokichla-piaggiae",
+"rank": 629,
+"art": {
+"perched": {
+"w": 598,
+"h": 640,
+"v": "594ed72d"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Turdidae",
+"familyEn": "Thrushes and allies",
+"seq": 8950,
+"mass": 51.1,
+"iucn": "LC",
+"ebird": "abgthr1"
+},
+{
+"sci": "Glaucidium capense",
+"com": "African Barred Owlet",
+"slug": "glaucidium-capense",
+"rank": 630,
+"art": {
+"perched": {
+"w": 427,
+"h": 640,
+"v": "46b0ca9f"
+}
+},
+"order": "Strigiformes",
+"orderEn": "Owls",
+"family": "Strigidae",
+"familyEn": "Owls",
+"seq": 2795,
+"mass": 122.0,
+"ebird": "afbowl1"
+},
+{
+"sci": "Glaucidium tephronotum",
+"com": "Red-chested Owlet",
+"slug": "glaucidium-tephronotum",
+"rank": 631,
+"art": {
+"perched": {
+"w": 564,
+"h": 640,
+"v": "cf1ff120"
+}
+},
+"order": "Strigiformes",
+"orderEn": "Owls",
+"family": "Strigidae",
+"familyEn": "Owls",
+"seq": 2789,
+"mass": 87.4,
+"iucn": "LC",
+"ebird": "recowl1"
+},
+{
+"sci": "Gymnoris superciliaris",
+"com": "Yellow-throated Bush Sparrow",
+"slug": "gymnoris-superciliaris",
+"rank": 632,
+"art": {
+"perched": {
+"w": 640,
+"h": 411,
+"v": "b10f5121"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Passeridae",
+"familyEn": "Snowfinches and Old World Sparrows",
+"seq": 9962,
+"mass": 24.0,
+"iucn": "LC",
+"ebird": "yetpet1"
+},
+{
+"sci": "Histurgops ruficauda",
+"com": "Rufous-tailed Weaver",
+"slug": "histurgops-ruficauda",
+"rank": 633,
+"art": {
+"perched": {
+"w": 640,
+"h": 628,
+"v": "afa0c629"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Ploceidae",
+"familyEn": "Weavers and allies",
+"seq": 9657,
+"mass": 69.0,
+"iucn": "LC",
+"ebird": "rutwea1"
+},
+{
+"sci": "Horizocerus albocristatus",
+"com": "White-crested Hornbill",
+"slug": "horizocerus-albocristatus",
+"rank": 634,
+"art": {
+"perched": {
+"w": 640,
+"h": 505,
+"v": "bc7c1215"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3292,
+"mass": 289.0,
+"iucn": "LC",
+"ebird": "whchor1"
+},
+{
+"sci": "Hydroprogne caspia",
+"com": "Caspian Tern",
+"slug": "hydroprogne-caspia",
+"rank": 635,
+"art": {
+"perched": {
+"w": 640,
+"h": 392,
+"v": "fb7e479d"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Laridae",
+"familyEn": "Skimmers, Noddies, Terns, and Gulls",
+"seq": 1645,
+"mass": 655.0,
+"iucn": "LC",
+"ebird": "caster1"
+},
+{
+"sci": "Jynx torquilla",
+"com": "Eurasian Wryneck",
+"slug": "jynx-torquilla",
+"rank": 636,
+"art": {
+"perched": {
+"w": 640,
+"h": 462,
+"v": "cf6138ef"
+}
+},
+"order": "Piciformes",
+"orderEn": "Woodpeckers and barbets",
+"family": "Picidae",
+"familyEn": "Woodpeckers",
+"seq": 3728,
+"mass": 35.0,
+"iucn": "LC",
+"ebird": "eurwry"
+},
+{
+"sci": "Kakamega poliothorax",
+"com": "Gray-chested Babbler",
+"slug": "kakamega-poliothorax",
+"rank": 637,
+"art": {
+"perched": {
+"w": 640,
+"h": 498,
+"v": "7d1ccb58"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Modulatricidae",
+"familyEn": "Dapple-throat and allies",
+"seq": 9430,
+"mass": 36.4,
+"iucn": "LC",
+"ebird": "gycill1"
+},
+{
+"sci": "Lamprotornis hildebrandti",
+"com": "Hildebrandt's Starling",
+"slug": "lamprotornis-hildebrandti",
+"rank": 638,
+"art": {
+"perched": {
+"w": 640,
+"h": 552,
+"v": "ff0265ba"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Sturnidae",
+"familyEn": "Rhabdornises, Starlings, and Mynas",
+"seq": 8847,
+"mass": 55.9,
+"iucn": "LC",
+"ebird": "hilsta1"
+},
+{
+"sci": "Limosa lapponica",
+"com": "Bar-tailed Godwit",
+"slug": "limosa-lapponica",
+"rank": 639,
+"art": {
+"perched": {
+"w": 640,
+"h": 558,
+"v": "f19165e8"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Scolopacidae",
+"familyEn": "Sandpipers and allies",
+"seq": 1465,
+"mass": 292.0,
+"iucn": "NT",
+"ebird": "batgod"
+},
+{
+"sci": "Lophoceros hemprichii",
+"com": "Hemprich's Hornbill",
+"slug": "lophoceros-hemprichii",
+"rank": 640,
+"art": {
+"perched": {
+"w": 640,
+"h": 562,
+"v": "6ee84240"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3275,
+"mass": 297.0,
+"iucn": "LC",
+"ebird": "hemhor1"
+},
+{
+"sci": "Luscinia luscinia",
+"com": "Thrush Nightingale",
+"slug": "luscinia-luscinia",
+"rank": 641,
+"art": {
+"perched": {
+"w": 617,
+"h": 640,
+"v": "07deb06a"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Muscicapidae",
+"familyEn": "Chats, Old World Flycatchers, and allies",
+"seq": 9240,
+"mass": 23.8,
+"iucn": "LC",
+"ebird": "thrnig1"
+},
+{
+"sci": "Luscinia svecica",
+"com": "Bluethroat",
+"slug": "luscinia-svecica",
+"rank": 642,
+"art": {
+"perched": {
+"w": 640,
+"h": 505,
+"v": "82db0d44"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Muscicapidae",
+"familyEn": "Chats, Old World Flycatchers, and allies",
+"seq": 9243,
+"mass": 17.2,
+"iucn": "LC",
+"ebird": "blueth"
+},
+{
+"sci": "Mareca penelope",
+"com": "Eurasian Wigeon",
+"slug": "mareca-penelope",
+"rank": 643,
+"art": {
+"perched": {
+"w": 640,
+"h": 520,
+"v": "52f973df"
+}
+},
+"order": "Anseriformes",
+"orderEn": "Waterfowl",
+"family": "Anatidae",
+"familyEn": "Ducks, Swans, and Geese",
+"seq": 203,
+"mass": 770.0,
+"iucn": "LC",
+"ebird": "eurwig"
+},
+{
+"sci": "Mareca strepera",
+"com": "Gadwall",
+"slug": "mareca-strepera",
+"rank": 644,
+"art": {
+"perched": {
+"w": 640,
+"h": 538,
+"v": "c0db25a8"
+}
+},
+"order": "Anseriformes",
+"orderEn": "Waterfowl",
+"family": "Anatidae",
+"familyEn": "Ducks, Swans, and Geese",
+"seq": 201,
+"mass": 916.0,
+"iucn": "LC",
+"ebird": "gadwal"
+},
+{
+"sci": "Nicator gularis",
+"com": "Eastern Nicator",
+"slug": "nicator-gularis",
+"rank": 645,
+"art": {
+"perched": {
+"w": 640,
+"h": 591,
+"v": "b015aa35"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Nicatoridae",
+"familyEn": "Nicators",
+"seq": 7335,
+"mass": 45.6,
+"iucn": "LC",
+"ebird": "easnic1"
+},
+{
+"sci": "Nicator vireo",
+"com": "Yellow-throated Nicator",
+"slug": "nicator-vireo",
+"rank": 646,
+"art": {
+"perched": {
+"w": 640,
+"h": 482,
+"v": "b87a2f98"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Nicatoridae",
+"familyEn": "Nicators",
+"seq": 7333,
+"mass": 23.6,
+"iucn": "LC",
+"ebird": "yetnic1"
+},
+{
+"sci": "Oreolais pulcher",
+"com": "Black-collared Apalis",
+"slug": "oreolais-pulcher",
+"rank": 647,
+"art": {
+"perched": {
+"w": 640,
+"h": 503,
+"v": "a3983ba4"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7376,
+"mass": 8.4,
+"iucn": "LC",
+"ebird": "blcapa2"
+},
+{
+"sci": "Oreolais ruwenzorii",
+"com": "Rwenzori Apalis",
+"slug": "oreolais-ruwenzorii",
+"rank": 648,
+"art": {
+"perched": {
+"w": 640,
+"h": 471,
+"v": "fe29c039"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7375,
+"mass": 9.9,
+"iucn": "LC",
+"ebird": "ruwapa1"
+},
+{
+"sci": "Oriolus nigripennis",
+"com": "Black-winged Oriole",
+"slug": "oriolus-nigripennis",
+"rank": 649,
+"art": {
+"perched": {
+"w": 640,
+"h": 593,
+"v": "462fdb75"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Oriolidae",
+"familyEn": "Old World Orioles",
+"seq": 6586,
+"mass": 56.7,
+"iucn": "LC",
+"ebird": "blwori1"
+},
+{
+"sci": "Padda oryzivora",
+"com": "Java Sparrow",
+"slug": "padda-oryzivora",
+"rank": 650,
+"art": {
+"perched": {
+"w": 640,
+"h": 636,
+"v": "2a9e7416"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Estrildidae",
+"familyEn": "Munias, Parrotfinches, Waxbills, and allies",
+"seq": 9820,
+"mass": 24.8,
+"iucn": "EN",
+"ebird": "javspa"
+},
+{
+"sci": "Phoenicopterus roseus",
+"com": "Greater Flamingo",
+"slug": "phoenicopterus-roseus",
+"rank": 651,
+"art": {
+"perched": {
+"w": 380,
+"h": 640,
+"v": "9543bd90"
+}
+},
+"order": "Phoenicopteriformes",
+"orderEn": "Flamingos",
+"family": "Phoenicopteridae",
+"familyEn": "Flamingos",
+"seq": 548,
+"mass": 3032.0,
+"iucn": "LC",
+"ebird": "grefla3"
+},
+{
+"sci": "Phyllastrephus fischeri",
+"com": "Fischer's Greenbul",
+"slug": "phyllastrephus-fischeri",
+"rank": 652,
+"art": {
+"perched": {
+"w": 640,
+"h": 451,
+"v": "785f0278"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7933,
+"mass": 27.0,
+"iucn": "LC",
+"ebird": "fisgre1"
+},
+{
+"sci": "Phyllastrephus terrestris",
+"com": "Terrestrial Brownbul",
+"slug": "phyllastrephus-terrestris",
+"rank": 653,
+"art": {
+"perched": {
+"w": 640,
+"h": 542,
+"v": "f79f6f56"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Pycnonotidae",
+"familyEn": "Bulbuls",
+"seq": 7929,
+"mass": 31.1,
+"iucn": "LC",
+"ebird": "terbro1"
+},
+{
+"sci": "Phylloscopus sibilatrix",
+"com": "Wood Warbler",
+"slug": "phylloscopus-sibilatrix",
+"rank": 654,
+"art": {
+"perched": {
+"w": 640,
+"h": 397,
+"v": "c3bf1797"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Phylloscopidae",
+"familyEn": "Leaf Warblers",
+"seq": 7802,
+"mass": 9.2,
+"iucn": "LC",
+"ebird": "woowar"
+},
+{
+"sci": "Platysteira concreta",
+"com": "Yellow-bellied Wattle-eye",
+"slug": "platysteira-concreta",
+"rank": 655,
+"art": {
+"perched": {
+"w": 627,
+"h": 640,
+"v": "31acbc30"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Platysteiridae",
+"familyEn": "Wattle-eyes and Batises",
+"seq": 6400,
+"mass": 11.4,
+"ebird": "ybweye1"
+},
+{
+"sci": "Ploceus subaureus",
+"com": "African Golden-Weaver",
+"slug": "ploceus-subaureus",
+"rank": 656,
+"art": {
+"perched": {
+"w": 612,
+"h": 640,
+"v": "a767bb66"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Ploceidae",
+"familyEn": "Weavers and allies",
+"seq": 9721,
+"mass": 30.4,
+"iucn": "LC",
+"ebird": "afgwea1"
+},
+{
+"sci": "Podiceps nigricollis",
+"com": "Eared Grebe",
+"slug": "podiceps-nigricollis",
+"rank": 657,
+"art": {
+"perched": {
+"w": 640,
+"h": 436,
+"v": "1315c687"
+}
+},
+"order": "Podicipediformes",
+"orderEn": "Grebes",
+"family": "Podicipedidae",
+"familyEn": "Grebes",
+"seq": 569,
+"mass": 412.0,
+"iucn": "LC",
+"ebird": "eargre"
+},
+{
+"sci": "Pogoniulus atroflavus",
+"com": "Red-rumped Tinkerbird",
+"slug": "pogoniulus-atroflavus",
+"rank": 658,
+"art": {
+"perched": {
+"w": 635,
+"h": 640,
+"v": "27174cfd"
+}
+},
+"order": "Piciformes",
+"orderEn": "Woodpeckers and barbets",
+"family": "Lybiidae",
+"familyEn": "African Barbets",
+"seq": 3632,
+"mass": 18.2,
+"iucn": "LC",
+"ebird": "rertin1"
+},
+{
+"sci": "Prinia bairdii",
+"com": "Banded Prinia",
+"slug": "prinia-bairdii",
+"rank": 659,
+"art": {
+"perched": {
+"w": 640,
+"h": 436,
+"v": "27457d43"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Cisticolidae",
+"familyEn": "Cisticolas and allies",
+"seq": 7446,
+"mass": 13.4,
+"iucn": "LC",
+"ebird": "banpri1"
+},
+{
+"sci": "Pterocles exustus",
+"com": "Chestnut-bellied Sandgrouse",
+"slug": "pterocles-exustus",
+"rank": 660,
+"art": {
+"perched": {
+"w": 640,
+"h": 586,
+"v": "45df5267"
+}
+},
+"order": "Pterocliformes",
+"orderEn": "Sandgrouse",
+"family": "Pteroclidae",
+"familyEn": "Sandgrouse",
+"seq": 796,
+"mass": 203.0,
+"iucn": "LC",
+"ebird": "chbsan"
+},
+{
+"sci": "Salpornis salvadori",
+"com": "African Spotted Creeper",
+"slug": "salpornis-salvadori",
+"rank": 661,
+"art": {
+"perched": {
+"w": 640,
+"h": 448,
+"v": "f9ec7bfc"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Salpornithidae",
+"familyEn": "Spotted Creepers",
+"seq": 8581,
+"mass": 14.8,
+"iucn": "LC",
+"ebird": "spocre2"
+},
+{
+"sci": "Stactolaema leucotis",
+"com": "White-eared Barbet",
+"slug": "stactolaema-leucotis",
+"rank": 662,
+"art": {
+"perched": {
+"w": 640,
+"h": 522,
+"v": "42312a23"
+}
+},
+"order": "Piciformes",
+"orderEn": "Woodpeckers and barbets",
+"family": "Lybiidae",
+"familyEn": "African Barbets",
+"seq": 3622,
+"mass": 54.9,
+"ebird": "whebar1"
+},
+{
+"sci": "Sterna dougallii",
+"com": "Roseate Tern",
+"slug": "sterna-dougallii",
+"rank": 663,
+"art": {
+"perched": {
+"w": 640,
+"h": 294,
+"v": "ec0eafb7"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Laridae",
+"familyEn": "Skimmers, Noddies, Terns, and Gulls",
+"seq": 1672,
+"mass": 112.0,
+"iucn": "LC",
+"ebird": "roster"
+},
+{
+"sci": "Sternula albifrons",
+"com": "Little Tern",
+"slug": "sternula-albifrons",
+"rank": 664,
+"art": {
+"perched": {
+"w": 640,
+"h": 392,
+"v": "58402d60"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Laridae",
+"familyEn": "Skimmers, Noddies, Terns, and Gulls",
+"seq": 1639,
+"mass": 57.0,
+"iucn": "LC",
+"ebird": "litter1"
+},
+{
+"sci": "Sylvia atriceps",
+"com": "Rwenzori Hill Babbler",
+"slug": "sylvia-atriceps",
+"rank": 665,
+"art": {
+"perched": {
+"w": 640,
+"h": 412,
+"v": "af0e8f18"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Sylviidae",
+"familyEn": "Sylviid Warblers and allies",
+"seq": 8050,
+"mass": 18.8,
+"iucn": "LC",
+"ebird": "afhbab3"
+},
+{
+"sci": "Tauraco livingstonii",
+"com": "Livingstone's Turaco",
+"slug": "tauraco-livingstonii",
+"rank": 666,
+"art": {
+"perched": {
+"w": 585,
+"h": 640,
+"v": "178885d0"
+}
+},
+"order": "Musophagiformes",
+"orderEn": "Turacos",
+"family": "Musophagidae",
+"familyEn": "Turacos",
+"seq": 593,
+"mass": 249.0,
+"iucn": "LC",
+"ebird": "livtur1"
+},
+{
+"sci": "Tauraco porphyreolophus",
+"com": "Purple-crested Turaco",
+"slug": "tauraco-porphyreolophus",
+"rank": 667,
+"art": {
+"perched": {
+"w": 640,
+"h": 490,
+"v": "f9d93742"
+}
+},
+"order": "Musophagiformes",
+"orderEn": "Turacos",
+"family": "Musophagidae",
+"familyEn": "Turacos",
+"seq": 578,
+"mass": 259.0,
+"iucn": "LC",
+"ebird": "puctur2"
+},
+{
+"sci": "Telophorus dohertyi",
+"com": "Doherty's Bushshrike",
+"slug": "telophorus-dohertyi",
+"rank": 668,
+"art": {
+"perched": {
+"w": 640,
+"h": 571,
+"v": "ade35638"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Malaconotidae",
+"familyEn": "Bushshrikes and allies",
+"seq": 6366,
+"mass": 35.0,
+"iucn": "LC",
+"ebird": "dohbus1"
+},
+{
+"sci": "Telophorus viridis",
+"com": "Four-colored Bushshrike",
+"slug": "telophorus-viridis",
+"rank": 669,
+"art": {
+"perched": {
+"w": 640,
+"h": 590,
+"v": "351850fe"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Malaconotidae",
+"familyEn": "Bushshrikes and allies",
+"seq": 6367,
+"mass": 37.1,
+"iucn": "LC",
+"ebird": "focbus2"
+},
+{
+"sci": "Thalasseus sandvicensis",
+"com": "Sandwich Tern",
+"slug": "thalasseus-sandvicensis",
+"rank": 670,
+"art": {
+"perched": {
+"w": 640,
+"h": 352,
+"v": "bca5c16d"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Laridae",
+"familyEn": "Skimmers, Noddies, Terns, and Gulls",
+"seq": 1653,
+"iucn": "LC",
+"ebird": "santer1"
+},
+{
+"sci": "Tockus erythrorhynchus",
+"com": "Northern Red-billed Hornbill",
+"slug": "tockus-erythrorhynchus",
+"rank": 671,
+"art": {
+"perched": {
+"w": 640,
+"h": 492,
+"v": "a67a9875"
+}
+},
+"order": "Bucerotiformes",
+"orderEn": "Hornbills and hoopoes",
+"family": "Bucerotidae",
+"familyEn": "Hornbills",
+"seq": 3286,
+"mass": 139.0,
+"ebird": "rebhor1"
+},
+{
+"sci": "Tricholaema melanocephala",
+"com": "Black-throated Barbet",
+"slug": "tricholaema-melanocephala",
+"rank": 672,
+"art": {
+"perched": {
+"w": 640,
+"h": 552,
+"v": "e71cb8aa"
+}
+},
+"order": "Piciformes",
+"orderEn": "Woodpeckers and barbets",
+"family": "Lybiidae",
+"familyEn": "African Barbets",
+"seq": 3644,
+"mass": 20.5,
+"iucn": "LC",
+"ebird": "bltbar1"
+},
+{
+"sci": "Trochocercus nitens",
+"com": "Blue-headed Crested-Flycatcher",
+"slug": "trochocercus-nitens",
+"rank": 673,
+"art": {
+"perched": {
+"w": 640,
+"h": 432,
+"v": "b3e8cf85"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Monarchidae",
+"familyEn": "Monarch Flycatchers, Paradise Flycatchers, and Shrikebills",
+"seq": 6747,
+"mass": 11.8,
+"iucn": "LC",
+"ebird": "bhcfly1"
+},
+{
+"sci": "Turdoides hartlaubii",
+"com": "Hartlaub's Babbler",
+"slug": "turdoides-hartlaubii",
+"rank": 674,
+"art": {
+"perched": {
+"w": 640,
+"h": 414,
+"v": "e177e08d"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Leiothrichidae",
+"familyEn": "Laughingthrushes and allies",
+"seq": 8480,
+"mass": 86.2,
+"iucn": "LC",
+"ebird": "harbab1"
+},
+{
+"sci": "Turtur abyssinicus",
+"com": "Black-billed Wood-Dove",
+"slug": "turtur-abyssinicus",
+"rank": 675,
+"art": {
+"perched": {
+"w": 640,
+"h": 519,
+"v": "ace2be32"
+}
+},
+"order": "Columbiformes",
+"orderEn": "Pigeons and doves",
+"family": "Columbidae",
+"familyEn": "Doves and Pigeons",
+"seq": 953,
+"mass": 62.7,
+"iucn": "LC",
+"ebird": "bbwdov1"
+},
+{
+"sci": "Vanellus tectus",
+"com": "Black-headed Lapwing",
+"slug": "vanellus-tectus",
+"rank": 676,
+"art": {
+"perched": {
+"w": 535,
+"h": 640,
+"v": "187580f5"
+}
+},
+"order": "Charadriiformes",
+"orderEn": "Shorebirds and gulls",
+"family": "Charadriidae",
+"familyEn": "Plovers and Lapwings",
+"seq": 1396,
+"mass": 100.0,
+"iucn": "LC",
+"ebird": "blhlap1"
+},
+{
+"sci": "Zapornia parva",
+"com": "Little Crake",
+"slug": "zapornia-parva",
+"rank": 677,
+"art": {
+"perched": {
+"w": 640,
+"h": 577,
+"v": "3974a8f4"
+}
+},
+"order": "Gruiformes",
+"orderEn": "Cranes and rails",
+"family": "Rallidae",
+"familyEn": "Rails, Gallinules, and Coots",
+"seq": 1324,
+"mass": 49.7,
+"iucn": "LC",
+"ebird": "litcra1"
+},
+{
+"sci": "Zapornia pusilla",
+"com": "Baillon's Crake",
+"slug": "zapornia-pusilla",
+"rank": 678,
+"art": {
+"perched": {
+"w": 640,
+"h": 527,
+"v": "bbe45e66"
+}
+},
+"order": "Gruiformes",
+"orderEn": "Cranes and rails",
+"family": "Rallidae",
+"familyEn": "Rails, Gallinules, and Coots",
+"seq": 1327,
+"mass": 35.4,
+"iucn": "LC",
+"ebird": "baicra1"
+},
+{
+"sci": "Zosterops eurycricotus",
+"com": "Kilimanjaro White-eye",
+"slug": "zosterops-eurycricotus",
+"rank": 679,
+"art": {
+"perched": {
+"w": 640,
+"h": 482,
+"v": "ff67e573"
+}
+},
+"order": "Passeriformes",
+"orderEn": "Perching birds",
+"family": "Zosteropidae",
+"familyEn": "White-eyes, Yuhinas, and allies",
+"seq": 8171,
+"mass": 11.0,
+"iucn": "LC",
+"ebird": "brrwhe8"
 }
 ]
 }
