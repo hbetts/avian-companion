@@ -54,17 +54,19 @@ export function BirdCard({
     const vw = window.innerWidth, vh = window.innerHeight;
     const h = ref.current?.offsetHeight ?? 380;
     const sx = window.scrollX, sy = window.scrollY;
+    // never open under the sticky header
+    const ceiling = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8;
     let left: number, top: number, origin: string;
     if (vw < 600) {
       // narrow screens: below (or above) the bird, centred
       left = Math.max(12, Math.min(vw - CARD_W - 12, r.left + r.width / 2 - CARD_W / 2));
       const below = r.bottom + 8;
-      top = below + h < vh - 8 ? below : Math.max(8, r.top - h - 8);
+      top = below + h < vh - 8 ? below : Math.max(ceiling, r.top - h - 8);
       origin = `${r.left + r.width / 2 - left}px ${top > r.top ? 0 : h}px`;
     } else {
       const right = r.right + 10;
       left = right + CARD_W < vw - 12 ? right : Math.max(12, r.left - CARD_W - 10);
-      top = Math.max(12, Math.min(vh - h - 12, r.top + r.height / 2 - h / 2));
+      top = Math.max(ceiling, Math.min(vh - h - 12, r.top + r.height / 2 - h / 2));
       origin = `${left > r.left ? 0 : CARD_W}px ${r.top + r.height / 2 - top}px`;
     }
     setPos({ left: left + sx, top: top + sy, origin });
@@ -90,6 +92,7 @@ export function BirdCard({
   const primary = bird ? (sciNames ? bird.sci : bird.com) : "";
   const secondary = bird ? (sciNames ? bird.com : bird.sci) : "";
 
+  // z-25: above the collage and toolbar (20), below the sticky header (30), so it scrolls under the header like the page does
   return createPortal(
     <AnimatePresence>
       {target && bird && (
@@ -98,7 +101,7 @@ export function BirdCard({
           ref={ref}
           role="dialog"
           aria-label={bird.com}
-          className="popover absolute z-[45] overflow-hidden"
+          className="popover absolute z-[25] overflow-hidden"
           style={{ width: CARD_W, left: pos?.left ?? -9999, top: pos?.top ?? 0, transformOrigin: pos?.origin ?? "center" }}
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}

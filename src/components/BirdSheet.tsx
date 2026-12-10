@@ -84,7 +84,7 @@ export function BirdSheet({ slug, seed, onClose }: { slug: string | null; seed?:
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="pressable absolute right-3 top-3 w-9 h-9 rounded-full flex items-center justify-center"
+                className="pressable absolute right-3 top-3 z-10 w-9 h-9 rounded-full flex items-center justify-center"
                 style={{ background: "var(--paper-3)", color: "var(--ink-2)" }}
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M2 2l10 10M12 2L2 12" /></svg>

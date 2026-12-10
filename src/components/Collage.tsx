@@ -222,7 +222,9 @@ export function Collage({
   const spring = reduced ? { duration: 0.15 } : { type: "spring" as const, bounce: 0, duration: 0.55 };
 
   return (
-    <div ref={ref} className="relative w-full" style={{ height: W ? H + pad * 2 : 360, transition: reduced ? undefined : "height 400ms cubic-bezier(.16,1,.3,1)" }}>
+    // isolate: the birds' z-indexes (up to 600 on hover) only order them among themselves,
+    // so the header, toolbar panels and bird card always stay on top of the collage
+    <div ref={ref} className="relative isolate w-full" style={{ height: W ? H + pad * 2 : 360, transition: reduced ? undefined : "height 400ms cubic-bezier(.16,1,.3,1)" }}>
       <AnimatePresence initial={false}>
         {W > 0 &&
           layout.tiles.map((t, i) => {
