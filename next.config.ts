@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Vercel restores .next/cache between deploys, and on 10 Dec 2026 a warm build served
+    // globals.css from before the commit (new utilities, old hand-written rules). The site is
+    // small, so every production build starts clean.
+    turbopackFileSystemCacheForBuild: false,
+  },
   turbopack: {
     rules: {
       "*.css": {
