@@ -336,10 +336,13 @@ function DayBars({ days, range }: { days: { date: string; n: number }[]; range: 
   const [hover, setHover] = useState<number | null>(null);
   if (!shown.length) return <p className="text-[13px] mt-3" style={{ color: "var(--muted)" }}>No days recorded yet.</p>;
   const h = hover !== null ? shown[hover] : null;
+  // bars are capped at 14 px, so the first few days are bars rather than one block filling the chart
   return (
     <div className="mt-4">
       <div className="mono mb-1.5 h-4" style={{ color: "var(--muted)" }}>
-        {h ? `${fmtDay(h.date, true)} · ${plural(h.n, "call")}` : `${fmtDay(shown[0].date)} – ${fmtDay(shown[shown.length - 1].date)} · ${plural(shown.reduce((a, d) => a + d.n, 0), "call")}`}
+        {h
+          ? `${fmtDay(h.date, true)} · ${plural(h.n, "call")}`
+          : `${fmtDay(shown[0].date)}${shown.length > 1 ? ` – ${fmtDay(shown[shown.length - 1].date)}` : ""} · ${plural(shown.reduce((a, d) => a + d.n, 0), "call")}`}
       </div>
       <div className="flex items-end gap-[2px] h-16" onPointerLeave={() => setHover(null)}>
         {shown.map((d, i) => {
@@ -348,7 +351,7 @@ function DayBars({ days, range }: { days: { date: string; n: number }[]; range: 
             <motion.div
               key={d.date}
               onPointerEnter={() => setHover(i)}
-              className="flex-1 rounded-[2px] min-w-[2px]"
+              className="flex-1 rounded-[2px] min-w-[2px] max-w-[14px]"
               initial={false}
               animate={{ height: `${Math.max(4, (d.n / max) * 100)}%`, opacity: on ? 1 : 0.28 }}
               transition={reduced ? { duration: 0 } : { type: "spring", bounce: 0, duration: 0.35 }}

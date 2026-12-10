@@ -16,8 +16,6 @@ import { useDisplayPrefs, type SortKey } from "./prefs";
 import { usePolling } from "./usePolling";
 import { IUCN } from "./ui";
 
-const station = process.env.NEXT_PUBLIC_STATION_NAME || "the window";
-
 const sorters: Record<SortKey, (a: SpeciesSummary, b: SpeciesSummary) => number> = {
   newest: (a, b) => (b.since ?? b.first ?? "").localeCompare(a.since ?? a.first ?? ""),
   oldest: (a, b) => (a.since ?? a.first ?? "").localeCompare(b.since ?? b.first ?? ""),
@@ -107,10 +105,7 @@ export function HomeView() {
         {/* hero */}
         <section className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-9 sm:pt-12 pb-6">
           <div className="min-w-0">
-            <h1 className="display text-[2.6rem] sm:text-[3.4rem]">Birds at the window.</h1>
-            <p className="mt-2 text-[16px] sm:text-[17px]" style={{ color: "var(--ink)" }}>
-              Every bird the station near {station} has heard, as a sticker collage.
-            </p>
+            <h1 className="display text-[2.6rem] sm:text-[3.4rem]">Birds in the garden</h1>
             <p className="mono mt-3" style={{ color: "var(--muted)" }}>
               {shown ? (
                 <>
