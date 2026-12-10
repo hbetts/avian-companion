@@ -101,7 +101,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
         </div>
       )}
       {media && (
-        <div className="absolute right-3 bottom-3 flex gap-2">
+        <div className="absolute right-4 bottom-4 flex gap-2">
           {[link("Wikipedia"), link("eBird")].filter(Boolean).map((l) => (
             <a key={l!.url} href={l!.url} target="_blank" rel="noreferrer" className="pressable tap inline-flex items-center justify-center text-xs px-3 py-1.5 rounded-full" style={{ background: "var(--paper-3)", color: "var(--ink-2)" }}>
               {l!.label} ↗
@@ -113,7 +113,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   );
 
   const title = (
-    <div className="card px-5 py-4">
+    <div className="card p-5 sm:p-6">
       <h1 className="display" style={{ fontSize: wide ? "2.6rem" : "2rem" }}>{bird.com}</h1>
       <p className="italic mt-1" style={{ color: "var(--muted)" }}>{bird.sci}</p>
       {(bird.mass !== undefined || bird.iucn || bird.familyEn) && (
@@ -266,13 +266,13 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
   // readers and the eye meet things in the same order.
   if (wide && twoCols) {
     return (
-      <article className="grid gap-4 grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start px-4 pb-10 pt-2">
-        <div className="min-w-0 space-y-4">
+      <article className="grid gap-5 grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start px-4 pb-10 pt-2">
+        <div className="min-w-0 space-y-5">
           {hero}
           {where}
           {elsewhere}
         </div>
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0 space-y-5">
           {title}
           {about}
           {recordings}
@@ -282,7 +282,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
     );
   }
   return (
-    <article className={`px-4 pb-10 ${wide ? "pt-2 space-y-4" : "pt-1 space-y-3"}`}>
+    <article className={`px-4 pb-10 ${wide ? "pt-2 space-y-5" : "pt-1 space-y-4"}`}>
       {hero}
       {title}
       {recordings}
@@ -314,8 +314,8 @@ function Fact({ label, value, italic }: { label: string; value: string; italic?:
 
 function Card({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="card px-5 py-4">
-      <div className="flex items-baseline justify-between mb-3">
+    <section className="card p-5 sm:p-6">
+      <div className="flex items-baseline justify-between gap-3 mb-4">
         <h2 className="title text-xl">{title}</h2>
         {hint && <span className="text-xs" style={{ color: "var(--ink-soft)" }}>{hint}</span>}
       </div>

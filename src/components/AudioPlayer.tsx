@@ -51,7 +51,7 @@ export function AudioPlayer({ src, title, credit, href }: { src: string; title: 
   };
 
   return (
-    <div className="card p-3 flex items-center gap-3">
+    <div className="card p-4 flex items-center gap-3">
       <audio ref={ref} src={src} preload="metadata" onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
       <button
         type="button"

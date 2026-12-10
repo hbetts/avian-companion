@@ -36,7 +36,7 @@ export function StatsView() {
         {!data && !error && <p style={{ color: "var(--ink-soft)" }}>Loading…</p>}
         {data && (
           <motion.div initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", bounce: 0, duration: 0.5 }} className="space-y-8">
-            <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <Tile label="Birds today" value={data.today.species} sub={plural(data.today.detections, "call")} />
               <Tile label="Birds this week" value={data.week.species} sub={plural(data.week.detections, "call")} />
               <Tile label="New this week" value={data.week.newSpecies} sub="never heard before" accent={data.week.newSpecies > 0} />
@@ -59,9 +59,9 @@ export function StatsView() {
             {data.newThisWeek.length > 0 && (
               <section>
                 <h2 className="title text-xl mb-3">New this week</h2>
-                <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x">
+                <div className="flex gap-4 overflow-x-auto pb-2 -mx-4 px-4 snap-x">
                   {data.newThisWeek.map((s) => (
-                    <Link key={s.sci} href={`/bird/${s.slug}`} className="card pressable shrink-0 w-40 p-3 snap-start">
+                    <Link key={s.sci} href={`/bird/${s.slug}`} className="card pressable shrink-0 w-40 p-4 snap-start">
                       <div className="h-28 relative">
                         <BirdArt species={s} />
                       </div>
@@ -126,7 +126,7 @@ export function StatsView() {
 
 function Tile({ label, value, sub, accent }: { label: string; value: number; sub?: string; accent?: boolean }) {
   return (
-    <div className="card p-4">
+    <div className="card p-4 sm:p-5">
       <div className="eyebrow">{label}</div>
       <div className="display text-4xl mt-1 tabular-nums" style={{ color: accent ? "var(--seal)" : "var(--ink)" }}>{value.toLocaleString()}</div>
       {sub && <div className="text-xs mt-1" style={{ color: "var(--ink-soft)" }}>{sub}</div>}
@@ -136,8 +136,8 @@ function Tile({ label, value, sub, accent }: { label: string; value: number; sub
 
 function Panel({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="card p-4">
-      <div className="flex items-baseline justify-between mb-3">
+    <section className="card p-5 sm:p-6">
+      <div className="flex items-baseline justify-between gap-3 mb-4">
         <h2 className="title text-xl">{title}</h2>
         {hint && <span className="text-xs" style={{ color: "var(--ink-soft)" }}>{hint}</span>}
       </div>

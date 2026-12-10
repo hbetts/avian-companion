@@ -213,8 +213,8 @@ export function HomeView() {
         )}
 
         {shown?.rhythm && (
-          <section className="card mt-10 px-4 sm:px-5 pt-4 pb-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 mb-1 px-1">
+          <section className="card mt-10 p-5 sm:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 mb-2">
               <h2 className="title text-lg">Today&apos;s rhythm</h2>
               <span className="mono" style={{ color: "var(--muted)" }}>Calls per hour</span>
             </div>

@@ -141,7 +141,7 @@ export function BirdCard({
           >
             <Icon.close size={14} />
           </button>
-          <div className="px-4 pb-3">
+          <div className="px-5 pb-3">
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="title text-[17px] leading-tight" style={{ fontStyle: sciNames ? "italic" : undefined }}>{primary}</h3>
               {bird.mass !== undefined && <span className="mono shrink-0" style={{ color: "var(--muted)", textTransform: "none" }}>{fmtGrams(bird.mass)}</span>}
@@ -164,11 +164,11 @@ export function BirdCard({
               </p>
             )}
           </div>
-          <div className="flex items-center justify-between px-2 pb-2">
-            <button type="button" onClick={() => onOpen(bird.slug)} className="btn !px-3" style={{ color: "var(--accent)" }}>
+          <div className="flex items-center justify-between gap-2 px-2 pb-3">
+            <button type="button" onClick={() => onOpen(bird.slug)} className="btn !px-3 whitespace-nowrap" style={{ color: "var(--accent)" }}>
               Sounds, map &amp; more <Icon.arrow size={14} />
             </button>
-            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="tap text-[12px] underline underline-offset-2 px-2 inline-flex items-center gap-1" style={{ color: "var(--muted)" }}>
+            <a href={STICKER_CREDIT} target="_blank" rel="noreferrer" className="tap shrink-0 text-[12px] underline underline-offset-2 px-3 inline-flex items-center gap-1" style={{ color: "var(--muted)" }}>
               Illustration <Icon.external size={10} />
             </a>
           </div>

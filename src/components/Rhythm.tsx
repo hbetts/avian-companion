@@ -135,7 +135,8 @@ export function Rhythm({ data, height = 190 }: { data: RhythmData; height?: numb
             )}
             <circle cx={nowX} cy={nowY} r={5} fill="var(--paper)" stroke="var(--ink)" strokeWidth={2} />
             <text x={nowX} y={height - 6} fontSize={12} fontWeight={600} textAnchor="middle" fill="var(--ink)" className="tabular-nums">{hhmm(data.nowMinute)}</text>
-            {[0, 6, 12, 18].map((h) => {
+            {/* every 6 hours where there's room, every 12 on the narrowest phones */}
+            {[0, 6, 12, 18].filter((h) => plotW / 4 >= 56 || h % 12 === 0).map((h) => {
               const x = padL + (h / 24) * plotW;
               return (
                 <text key={h} x={x} y={height - 6} fontSize={12} textAnchor={h === 0 ? "start" : "middle"} fill="var(--ink-soft)" className="tabular-nums" opacity={Math.abs(x - nowX) < 44 ? 0 : 1}>

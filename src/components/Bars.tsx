@@ -35,7 +35,8 @@ export function Bars({
   const W = 100;
   const gap = 0.6;
   const bw = (W - gap * (n - 1)) / n;
-  const plotH = height - 18;
+  const LABEL_H = 22; // the strip under the bars that holds the axis labels
+  const plotH = height - LABEL_H;
   const empty = values.every((v) => v === 0);
 
   return (
@@ -60,14 +61,17 @@ export function Bars({
             );
           })}
         </svg>
-        <div className="absolute inset-x-0 bottom-0 flex justify-between text-[12px] tabular-nums" style={{ color: "var(--ink-soft)" }}>
+        <div className="absolute inset-x-0 bottom-0 text-[12px] leading-4 tabular-nums" style={{ height: LABEL_H, color: "var(--ink-soft)" }}>
           {labels.map((l, i) => {
             const tick = i % tickEvery === 0;
-            // the closing label only where there's room for it beside the last tick (not on a phone)
+            // the closing label too, where it's at least half a tick away from the last one
             const end = !tick && i === n - 1 && (n - 1) % tickEvery > tickEvery / 2;
             if (!tick && !end) return null;
+            // under its bar, nudged inwards in proportion to how far along it is, so the
+            // first and last labels line up with the chart's edges instead of spilling out
+            const f = (i + 0.5) / n;
             return (
-              <span key={i} className={`absolute ${end ? "hidden sm:inline" : ""}`} style={{ left: `${(end ? 1 : i / n) * 100}%`, transform: end ? "translateX(-100%)" : undefined }}>
+              <span key={i} className="absolute top-1.5 whitespace-nowrap" style={{ left: `${f * 100}%`, transform: `translateX(-${f * 100}%)` }}>
                 {l}
               </span>
             );
@@ -78,8 +82,8 @@ export function Bars({
             className="absolute -top-1 text-xs px-2 py-1 rounded-md pointer-events-none whitespace-nowrap"
             style={{
               left: `${((hover + 0.5) / n) * 100}%`,
-              // keep the tooltip inside the chart at either end
-              transform: `translate(${hover < n * 0.15 ? "-12%" : hover > n * 0.85 ? "-88%" : "-50%"}, -100%)`,
+              // nudged inwards like the labels, so it stays inside the chart at either end
+              transform: `translate(-${((hover + 0.5) / n) * 100}%, -100%)`,
               background: "var(--ink)",
               color: "var(--paper)",
             }}
