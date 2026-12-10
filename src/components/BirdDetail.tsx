@@ -171,33 +171,53 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
     </Card>
   );
 
+  const bestRec = detail?.bestClip ?? null;
+  const todayRec = detail?.todayClip ?? null;
+  const recSure = (c: { conf: number }) => `${Math.round(c.conf * 100)}% sure`;
+  const recSlot = (label: string) => (
+    <p className="text-xs uppercase tracking-wide mb-1" style={{ color: "var(--ink-soft)" }}>{label}</p>
+  );
   const recordings = (
-    <Card title="Recordings" hint={detail ? `${plural(detail.clips.length, "from the window")}` : undefined}>
-      {detail?.clips.length ? (
-        <div className="space-y-2">
-          {detail.clips.slice(0, 3).map((c) => (
-            <AudioPlayer key={c.url} src={c.url} title={`Heard at the window · ${fmtDateTime(c.at)}`} credit={`Recorded by the frame · ${Math.round(c.conf * 100)}% sure`} />
-          ))}
-        </div>
-      ) : (
-        <p className="text-sm mb-2" style={{ color: "var(--ink-soft)" }}>
-          {detail ? "No recording from the window has been uploaded for this bird yet." : "Looking for recordings…"}
-        </p>
-      )}
-      {media?.call ? (
-        <div className="mt-2">
-          <AudioPlayer src={media.call.url} title="What this bird sounds like" credit={media.call.credit} href={media.call.page} />
-        </div>
-      ) : media ? (
-        <p className="text-sm mt-2" style={{ color: "var(--ink-soft)" }}>
-          No reference recording found.{" "}
-          {link("xeno-canto") && (
-            <a className="underline" href={link("xeno-canto")!.url} target="_blank" rel="noreferrer">
-              Listen on xeno-canto
-            </a>
+    <Card title="Recordings" hint={detail?.clipCount ? `best of ${plural(detail.clipCount, "recording")}` : undefined}>
+      <div className="space-y-4">
+        <div>
+          {recSlot(bestRec && todayRec?.url === bestRec.url ? "Best ever · heard today" : "Best ever")}
+          {bestRec ? (
+            <AudioPlayer src={bestRec.url} title={`Heard at the window · ${fmtDateTime(bestRec.at)}`} credit={`Recorded by the frame · ${recSure(bestRec)}`} />
+          ) : (
+            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
+              {detail ? "No recording from the window has been uploaded for this bird yet." : "Looking for recordings…"}
+            </p>
           )}
-        </p>
-      ) : null}
+        </div>
+        {bestRec && todayRec?.url !== bestRec.url && (
+          <div>
+            {recSlot("Today's best")}
+            {todayRec ? (
+              <AudioPlayer src={todayRec.url} title={`Heard at the window · ${fmtDateTime(todayRec.at)}`} credit={`Recorded by the frame · ${recSure(todayRec)}`} />
+            ) : (
+              <p className="text-sm" style={{ color: "var(--ink-soft)" }}>Not recorded today yet.</p>
+            )}
+          </div>
+        )}
+        <div>
+          {recSlot("Reference")}
+          {media?.call ? (
+            <AudioPlayer src={media.call.url} title="What this bird sounds like" credit={media.call.credit} href={media.call.page} />
+          ) : media ? (
+            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>
+              No reference recording found.{" "}
+              {link("xeno-canto") && (
+                <a className="underline" href={link("xeno-canto")!.url} target="_blank" rel="noreferrer">
+                  Listen on xeno-canto
+                </a>
+              )}
+            </p>
+          ) : (
+            <p className="text-sm" style={{ color: "var(--ink-soft)" }}>Looking for one…</p>
+          )}
+        </div>
+      </div>
     </Card>
   );
 

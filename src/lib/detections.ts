@@ -7,6 +7,7 @@ import type {
   IndexFile,
   Range,
   SpeciesDetail,
+  Clip,
   SpeciesSummary,
   StatsResponse,
   Traits,
@@ -322,17 +323,24 @@ export async function speciesDetail(slug: string): Promise<SpeciesDetail | null>
   const today = dayKey();
   const week = lastDays(7, today);
   const hours = new Array(24).fill(0);
-  const clips: SpeciesDetail["clips"] = [];
+  const clips: (Clip & { date: string })[] = [];
   let weekN = 0;
-  for (const day of await loadDays(week)) {
+  // Recordings can be on any day the bird was heard, not only this week.
+  const inWeek = new Set(week);
+  const heardOn = Object.entries(index.daily).filter(([, per]) => (per[sci] ?? 0) > 0).map(([date]) => date);
+  for (const day of await loadDays([...new Set([...week, ...heardOn])])) {
     for (const d of day.detections) {
       if (d.sci !== sci) continue;
-      weekN += 1;
-      hours[hourOf(d.t)] += 1;
-      if (d.clip) clips.push({ url: d.clip, at: new Date(localToMs(day.date, d.t)).toISOString(), conf: d.conf });
+      if (inWeek.has(day.date)) {
+        weekN += 1;
+        hours[hourOf(d.t)] += 1;
+      }
+      if (d.clip) clips.push({ url: d.clip, at: new Date(localToMs(day.date, d.t)).toISOString(), conf: d.conf, date: day.date });
     }
   }
-  clips.sort((a, b) => b.at.localeCompare(a.at));
+  // most confident first; newest wins a tie
+  clips.sort((a, b) => b.conf - a.conf || b.at.localeCompare(a.at));
+  const plain = (c: (typeof clips)[number] | undefined): Clip | null => (c ? { url: c.url, at: c.at, conf: c.conf } : null);
   const s = index.species[sci];
   const daysTotal = Object.keys(index.days).length;
   const daysHeard = Object.values(index.daily).filter((per) => (per[sci] ?? 0) > 0).length;
@@ -356,7 +364,9 @@ export async function speciesDetail(slug: string): Promise<SpeciesDetail | null>
     last: s ? toIso(s.last) : null,
     hours,
     days: lastDays(30, today).map((date) => ({ date, n: index.daily[date]?.[sci] ?? 0 })),
-    clips: clips.slice(0, 12),
+    bestClip: plain(clips[0]),
+    todayClip: plain(clips.find((c) => c.date === today)),
+    clipCount: clips.length,
     daysHeard,
     daysTotal,
     rarity,

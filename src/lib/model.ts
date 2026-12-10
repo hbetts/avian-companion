@@ -129,7 +129,9 @@ export type SpeciesDetail = Traits & {
   last: string | null;
   hours: number[]; // last 7 days
   days: { date: string; n: number }[]; // last 30 days
-  clips: { url: string; at: string; conf: number }[]; // newest first
+  bestClip: Clip | null; // the most confident window recording ever
+  todayClip: Clip | null; // the most confident one today (may be the same as bestClip)
+  clipCount: number; // window recordings kept for this bird
   daysHeard: number;
   daysTotal: number;
   rarity: "common" | "regular" | "occasional" | "rare";
@@ -144,3 +146,5 @@ export type SpeciesMedia = {
   call?: { url: string; credit: string; source: "xeno-canto" | "wikimedia"; page?: string };
   links: { label: string; url: string }[];
 };
+
+export type Clip = { url: string; at: string; conf: number };
