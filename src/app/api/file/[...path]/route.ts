@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 
 const types: Record<string, string> = { mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", json: "application/json" };
 
-/** Serves files from .data/ when running without Vercel Blob (local development). */
+/** Serves files from .data/ when running without R2 (local development). */
 export async function GET(_req: Request, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
   const key = path.join("/");

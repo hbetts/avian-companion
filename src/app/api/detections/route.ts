@@ -1,5 +1,6 @@
 import { detectionsFor } from "@/lib/detections";
 import { RANGES, type Range } from "@/lib/model";
+import { sharedHeaders } from "@/lib/config";
 
 export const runtime = "nodejs";
 
@@ -8,5 +9,5 @@ export async function GET(req: Request) {
   const range = (url.searchParams.get("range") || "today") as Range;
   if (!RANGES.includes(range)) return Response.json({ error: "bad range" }, { status: 400 });
   const data = await detectionsFor(range);
-  return Response.json(data, { headers: { "Cache-Control": "no-store" } });
+  return Response.json(data, { headers: sharedHeaders });
 }

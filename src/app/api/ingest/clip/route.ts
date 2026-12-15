@@ -1,5 +1,6 @@
 import { hasToken, unauthorized } from "@/lib/auth";
 import { putFile } from "@/lib/store";
+import { trimRecordings } from "@/lib/detections";
 import { slugify } from "@/lib/species";
 
 export const runtime = "nodejs";
@@ -26,5 +27,7 @@ export async function POST(req: Request) {
   const key = `clips/${date}/${slugify(sci)}-${time.replace(/:/g, "")}.${ext}`;
   const type = file.type || (ext === "wav" ? "audio/wav" : ext === "ogg" ? "audio/ogg" : "audio/mpeg");
   const url = await putFile(key, new Uint8Array(await file.arrayBuffer()), type);
+  // storage cap; a failure here must not lose the upload that just worked
+  await trimRecordings().catch((e) => console.error("trimming recordings failed", e));
   return Response.json({ ok: true, url });
 }

@@ -1,15 +1,22 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { REFRESH_MINUTES } from "@/lib/config";
 
-/** Fetch JSON now and again every `everyMs`, and whenever the tab comes back. */
-export function usePolling<T>(url: string | null, everyMs = 60_000) {
+/**
+ * Fetch JSON now, then again every `everyMs` while the tab is in view. A hidden
+ * tab asks nothing; coming back to it catches up if the last answer is older
+ * than `everyMs`. So a forgotten tab never checks more often than that.
+ */
+export function usePolling<T>(url: string | null, everyMs = REFRESH_MINUTES * 60_000) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!!url);
   const alive = useRef(true);
+  const lastLoad = useRef(0);
 
   const load = useCallback(async () => {
     if (!url) return;
+    lastLoad.current = Date.now();
     try {
       const r = await fetch(url, { cache: "no-store" });
       if (!r.ok) throw new Error(`${r.status}`);
@@ -28,8 +35,9 @@ export function usePolling<T>(url: string | null, everyMs = 60_000) {
   useEffect(() => {
     alive.current = true;
     const first = setTimeout(load, 0);
-    const id = setInterval(load, everyMs);
-    const onVis = () => document.visibilityState === "visible" && load();
+    const due = () => document.visibilityState === "visible" && Date.now() - lastLoad.current >= everyMs - 1000;
+    const id = setInterval(() => due() && load(), everyMs);
+    const onVis = () => due() && load();
     document.addEventListener("visibilitychange", onVis);
     return () => {
       alive.current = false;

@@ -7,7 +7,7 @@ sings, links to Wikipedia, eBird and the Cornell Lab), stats, and notifications
 when a new bird is heard.
 
 Built with Next.js, Motion (springs, interruptible sheets, shared-element
-transitions), Tailwind, Vercel Blob and Web Push. Artwork is the same
+transitions), Tailwind, Cloudflare R2 and Web Push. Artwork is the same
 woodblock-style cut-outs the frame uses.
 
 ```
@@ -24,7 +24,7 @@ npm run dev
 node scripts/seed_demo.mjs     # example birds for the last 12 days
 ```
 
-Open http://localhost:3000. Without `BLOB_READ_WRITE_TOKEN` the data lives in `.data/`.
+Open http://localhost:3000. Without the `R2_*` settings the data lives in `.data/`.
 
 ## Environment variables
 
@@ -34,7 +34,8 @@ Open http://localhost:3000. Without `BLOB_READ_WRITE_TOKEN` the data lives in `.
 | `ADMIN_TOKEN` | Secret for `DELETE /api/ingest` (wipe data; `scripts/reset.mjs`) |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Web Push keys (`npx web-push generate-vapid-keys`) |
 | `VAPID_SUBJECT` | `mailto:` or `https://` contact for the push service |
-| `BLOB_READ_WRITE_TOKEN` | Set automatically when a Vercel Blob store is connected |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Cloudflare R2 bucket and an API token limited to it (Object Read & Write) |
+| `R2_PUBLIC_URL` | The bucket's public address (r2.dev or a custom domain); recordings are linked from here |
 | `STATION_TZ` | Station time zone, default `Africa/Kampala` |
 | `NEXT_PUBLIC_STATION_NAME` | Shown in the header, default `Kampala` |
 | `XC_API_KEY` | Optional xeno-canto key for better reference recordings |

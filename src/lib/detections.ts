@@ -1,4 +1,4 @@
-import { getJSON, putJSON, listKeys, deleteKeys, clearMemo } from "./store";
+import { getJSON, putJSON, listKeys, listSizes, deleteKeys, clearMemo } from "./store";
 import type {
   DayFile,
   Rhythm,
@@ -14,7 +14,7 @@ import type {
 } from "./model";
 import { dayKey, lastDays, localToMs, hourOf } from "./time";
 import { describe, traitsOf } from "./species";
-import { STATION_TZ } from "./config";
+import { STATION_TZ, MAX_RECORDINGS_MB } from "./config";
 
 export const INDEX_KEY = "index.json";
 export const dayPath = (date: string) => `days/${date}.json`;
@@ -79,7 +79,8 @@ export async function storeDays(
 
   index.updated = now;
   index.demo = !!meta.demo;
-  if (meta.station) index.station = meta.station;
+  // index.json sits in a public bucket, so store only the rounded spot the site shows anyway
+  if (meta.station) index.station = publicStation(meta.station);
   await putJSON(INDEX_KEY, index);
   return index;
 }
@@ -93,6 +94,47 @@ export async function wipeAll(): Promise<number> {
   await deleteKeys(keys);
   clearMemo();
   return keys.length;
+}
+
+/**
+ * Keep recordings under MAX_RECORDINGS_MB by deleting the oldest days' first, and take
+ * their links out of those days so the site doesn't offer a recording that is gone.
+ * Today and yesterday are never touched: the station still holds and re-sends them.
+ */
+export async function trimRecordings(): Promise<number> {
+  const files = (await listSizes("clips/")).sort((a, b) => a.key.localeCompare(b.key)); // clips/<date>/… = oldest first
+  let total = files.reduce((n, f) => n + f.size, 0);
+  const max = MAX_RECORDINGS_MB * 1024 * 1024;
+  if (total <= max) return 0;
+  const keep = new Set(lastDays(2, dayKey()));
+  const gone: string[] = [];
+  for (const f of files) {
+    if (total <= max) break;
+    if (keep.has(f.key.split("/")[1])) continue;
+    gone.push(f.key);
+    total -= f.size;
+  }
+  if (!gone.length) return 0;
+  await deleteKeys(gone);
+  const byDate = new Map<string, Set<string>>();
+  for (const k of gone) {
+    const date = k.split("/")[1];
+    byDate.set(date, (byDate.get(date) ?? new Set()).add(k));
+  }
+  for (const [date, keys] of byDate) {
+    const day = await getJSON<DayFile>(dayPath(date), { fresh: true });
+    if (!day) continue;
+    const isGone = (url: string) => [...keys].some((k) => url.split("?")[0].endsWith(`/${k}`));
+    let changed = false;
+    for (const d of day.detections) {
+      if (d.clip && isGone(d.clip)) {
+        delete d.clip;
+        changed = true;
+      }
+    }
+    if (changed) await putJSON(dayPath(date), day);
+  }
+  return gone.length;
 }
 
 // ---------------------------------------------------------------- aggregation

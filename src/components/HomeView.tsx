@@ -56,7 +56,7 @@ export function HomeView() {
   const [card, setCard] = useState<CardTarget | null>(null);
 
   // usePolling keeps the last good answer while the next range loads, so birds move rather than vanish
-  const { data, error, loading } = usePolling<DetectionsResponse>(`/api/detections?range=${range}`, 60_000);
+  const { data, error, loading } = usePolling<DetectionsResponse>(`/api/detections?range=${range}`);
   const shown = useSample(data);
 
   const [, tick] = useState(0);

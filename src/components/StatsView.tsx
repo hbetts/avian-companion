@@ -10,7 +10,7 @@ import { BirdArt } from "./BirdArt";
 import { usePolling } from "./usePolling";
 
 export function StatsView() {
-  const { data, error } = usePolling<StatsResponse>("/api/stats", 120_000);
+  const { data, error } = usePolling<StatsResponse>("/api/stats");
   const reduced = useReducedMotion();
 
   return (
