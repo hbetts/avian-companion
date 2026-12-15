@@ -25,6 +25,7 @@
   --shadow-sm: 0 0 0 1px var(--hairline);
   --scrim: rgba(30, 30, 36, 0.32);
   --sticker-shadow: drop-shadow(0 2px 3px rgba(30, 30, 36, 0.14));
+  --sticker-shadow-lift: drop-shadow(0 9px 10px rgba(30, 30, 36, 0.24));
 
   --paper-2: var(--surface);
   --paper-3: var(--surface-2);
@@ -47,6 +48,7 @@
     --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
     --scrim: rgba(0, 0, 0, 0.5);
     --sticker-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    --sticker-shadow-lift: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.6));
     --bar-soft: #4a4a54;
     color-scheme: dark;
   }
@@ -61,6 +63,7 @@
   --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
   --scrim: rgba(0, 0, 0, 0.5);
   --sticker-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  --sticker-shadow-lift: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.6));
   --bar-soft: #4a4a54;
   color-scheme: dark;
 }
@@ -169,6 +172,25 @@ body {
 
 button, [role="button"], summary { cursor: pointer; }
 button, a, [role="button"] { touch-action: manipulation; }
+
+/* A bird you can click lifts towards you under the pointer (or keyboard focus).
+   Only the picture moves: the button around it keeps its size, so the hover never flickers
+   at the edges. Uses scale/translate, not transform, which Motion owns on the same element.
+   The easing is a critically damped spring (response 0.3s): quick off the mark, no wobble. */
+.bird-art {
+  filter: var(--sticker-shadow);
+  transform-origin: 50% 80%; /* grows upwards, clear of the name label below */
+  --lift-spring: linear(0, 0.067 5%, 0.206 10%, 0.359 15%, 0.5 20%, 0.62 25%, 0.717 30%, 0.849 40%, 0.922 50%, 0.961 60%, 0.991 80%, 1);
+  transition: scale 400ms var(--lift-spring), translate 400ms var(--lift-spring), filter 250ms ease-out;
+}
+:is(a, button):focus-visible .bird-art { scale: var(--lift, 1.14); translate: 0 -3px; filter: var(--sticker-shadow-lift); }
+@media (hover: hover) {
+  :is(a, button):hover .bird-art { scale: var(--lift, 1.14); translate: 0 -3px; filter: var(--sticker-shadow-lift); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* the deeper shadow still says "this one", without the movement */
+  :is(a, button) .bird-art { scale: none !important; translate: none !important; }
+}
 
 /* Fingers need room: on touch screens every control is at least 44px across
    (the look stays the same; only the hit area grows). */

@@ -261,6 +261,8 @@ export function Collage({
             // keep the name label inside the collage: birds near an edge hang it inwards
             const cx = left + (t.x + t.w / 2) * s;
             const labelSide = cx < 90 ? "left-0" : cx > W - 90 ? "right-0" : "left-1/2 -translate-x-1/2";
+            // on hover every bird grows by about 16px, so a sunbird pops as clearly as a stork
+            const lift = 1 + Math.min(0.35, Math.max(0.07, 16 / (Math.max(t.w, t.h) * s)));
             return (
               <motion.button
                 key={t.slug}
@@ -275,7 +277,7 @@ export function Collage({
                 whileHover={{ opacity: 1, transition: { duration: 0.15 } }}
                 whileTap={{ scale: 0.95 }}
                 className="group absolute left-0 top-0 select-none hover:!z-[600] focus-visible:!z-[600]"
-                style={{ zIndex: selected === t.slug ? 500 : 1 + (layout.tiles.length - t.z) }}
+                style={{ zIndex: selected === t.slug ? 500 : 1 + (layout.tiles.length - t.z), "--lift": lift.toFixed(3) } as React.CSSProperties}
               >
                 <BirdArt species={t} pose={t.pose} eager={i < 80} />
                 <span

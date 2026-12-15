@@ -127,7 +127,7 @@ export function BirdCard({
           exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.9, transition: { type: "spring", bounce: 0, duration: 0.2 } }}
           transition={reduced ? { duration: 0.12 } : { type: "spring", bounce: 0, duration: 0.32 }}
         >
-          <button type="button" onClick={() => onOpen(bird.slug)} className="block w-full px-5 pt-5 pb-2" aria-label={`More about the ${bird.com}`}>
+          <button type="button" onClick={() => onOpen(bird.slug)} className="block w-full px-5 pt-5 pb-2 [--lift:1.06]" aria-label={`More about the ${bird.com}`}>
             <div style={{ height: 170 }}>
               <BirdArt species={bird} pose={bird.art.best ?? "perched"} eager />
             </div>

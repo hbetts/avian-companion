@@ -28,7 +28,7 @@ export function BirdArt({
     return (
       <motion.div
         layoutId={layoutId}
-        className={`w-full h-full flex items-center justify-center ${className}`}
+        className={`bird-art w-full h-full flex items-center justify-center ${className}`}
         aria-hidden
       >
         <div
@@ -54,8 +54,7 @@ export function BirdArt({
       src={artUrl(species.slug, p, species.art[p]?.v)}
       alt=""
       draggable={false}
-      className={`w-full h-full object-contain pointer-events-none ${className}`}
-      style={{ filter: "var(--sticker-shadow)" }}
+      className={`bird-art w-full h-full object-contain pointer-events-none ${className}`}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />
