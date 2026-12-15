@@ -10,12 +10,12 @@ import { getJSON, putJSON } from "./store";
 import type { SpeciesMedia } from "./model";
 import { speciesBySlug } from "./species";
 
-type About = { title?: string; text?: string[]; more?: { title: string; text: string }[]; found?: string; habitat?: string; eats?: string; alt?: string };
+type About = { title?: string; text?: string[]; more?: { title: string; text: string }[]; found?: string; habitat?: string; eats?: string; alt?: string; xc?: string[] };
 const ABOUT = aboutData as Record<string, About>;
 
 const UA = "avian-companion/1.0 (bird frame companion app)";
 const TTL_MS = 30 * 24 * 3600 * 1000;
-const MEDIA_VERSION = 2; // bump to refetch every cached entry
+const MEDIA_VERSION = 3; // bump to refetch every cached entry
 
 async function json<T>(url: string, timeoutMs = 8000): Promise<T | null> {
   try {
@@ -142,6 +142,16 @@ function withAbout(slug: string, media: SpeciesMedia): SpeciesMedia {
   };
 }
 
+/** xeno-canto under each name in turn, until one has a recording. */
+async function xenoCantoAny(names: string[]) {
+  let r = await xenoCanto(names[0]);
+  for (const name of names.slice(1)) {
+    if (!r.answered || r.call) break;
+    r = await xenoCanto(name);
+  }
+  return r;
+}
+
 export async function speciesMedia(slug: string, sci: string, com: string): Promise<SpeciesMedia> {
   return withAbout(slug, await fetchedMedia(slug, sci, com));
 }
@@ -159,7 +169,7 @@ async function fetchedMedia(slug: string, sci: string, com: string): Promise<Spe
   const [wiki, claims, xc, gb] = await Promise.all([
     about?.title ? { title: about.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(about.title.replace(/ /g, "_"))}`, extract: "" } : wikipedia(sci, com),
     wikidata(sci),
-    xenoCanto(sci).then((r) => (alt && r.answered && !r.call ? xenoCanto(alt) : r)),
+    xenoCantoAny([sci, ...(alt ? [alt] : []), ...(about?.xc ?? [])]),
     gbif(sci).then((r) => r ?? (alt ? gbif(alt) : undefined)),
   ]);
   const rangeFile = claimStr(claims, "P181");

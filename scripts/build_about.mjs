@@ -6,6 +6,7 @@
  *   found               where in the world it lives (AviList), from ../stickers/data
  *   habitat, eats       AVONET, from ../stickers/data
  *   alt                 its other scientific name, which xeno-canto or GBIF may use
+ *   xc                  more names to try on xeno-canto (XC_NAMES below)
  *
  *   node scripts/build_about.mjs        (after fetch_about.mjs, or when birds are added)
  */
@@ -31,6 +32,16 @@ const SECTIONS = [
   ["Nesting", /breeding|nest|reproduc/i],
   ["Behaviour", /behavio|ecology/i],
 ];
+// Birds xeno-canto files under a name that neither our list nor AviList uses (checked 15 Dec 2026)
+const XC_NAMES = {
+  "fraseria-caerulescens": ["Muscicapa caerulescens"],
+  "fraseria-plumbea": ["Myioparus plumbeus"],
+  "fraseria-griseigularis": ["Myioparus griseigularis"],
+  "pachyphantes-superciliosus": ["Ploceus superciliosus"],
+  "bradornis-microrhynchus": ["Melaenornis microrhynchus", "Agricola microrhynchus"],
+  "pholia-sharpii": ["Poeoptera sharpii", "Cinnyricinclus sharpii"],
+  "padda-oryzivora": ["Lonchura oryzivora"],
+};
 const MAX = 480; // characters per section
 
 const tidy = (s) => s.replace(/\[\d+\]/g, "").replace(/[ \t]+/g, " ").replace(/ ([,.;])/g, "$1").replace(/\(\s*[;,]?\s*\)/g, "").trim();
@@ -75,6 +86,7 @@ for (const s of species) {
       habitat: t.habitat && (HABITAT[t.habitat] ?? t.habitat),
       eats: EATS[t.trophicNiche],
       alt: m.avilist && m.avilist !== s.sci && m.avilist.split(" ").length === 2 ? m.avilist : undefined,
+      xc: XC_NAMES[s.slug],
     }).filter(([, v]) => v !== undefined),
   );
   if ((w?.lead.length ?? 0) < 250 && !more.length) bare.push(`${s.com} (${w?.lead.length ?? 0})`);
