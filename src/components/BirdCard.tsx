@@ -160,7 +160,7 @@ export function BirdCard({
             </dl>
             {(bird.familyEn || bird.orderEn) && (
               <p className="text-[12px] mt-2.5 leading-snug" style={{ color: "var(--muted)" }}>
-                {[bird.familyEn, bird.orderEn].filter(Boolean).join(" · ")}
+                {[...new Set([bird.familyEn, bird.orderEn])].filter(Boolean).join(" · ")}
               </p>
             )}
           </div>

@@ -120,7 +120,7 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <StatusBadge code={bird.iucn} full />
           {bird.mass !== undefined && <span className="mono" style={{ color: "var(--muted)" }}>Weight <b style={{ color: "var(--ink)", textTransform: "none" }}>{fmtGrams(bird.mass)}</b></span>}
-          {bird.familyEn && <span className="text-[13px]" style={{ color: "var(--muted)" }}>{[bird.familyEn, bird.orderEn].filter(Boolean).join(" · ")}</span>}
+          {bird.familyEn && <span className="text-[13px]" style={{ color: "var(--muted)" }}>{[...new Set([bird.familyEn, bird.orderEn])].filter(Boolean).join(" · ")}</span>}
         </div>
       )}
       <p className="mt-4 text-sm tabular-nums" style={{ color: "var(--ink-soft)" }}>
@@ -157,18 +157,30 @@ export function BirdDetail({ slug, seed, shared = true, wide = false }: { slug: 
           ))}
         </div>
       ) : (
-        <p className="text-sm" style={{ color: "var(--ink-soft)" }}>{media ? "Nothing written about this bird yet." : "Looking it up…"}</p>
+        !media?.more && <p className="text-sm" style={{ color: "var(--ink-soft)" }}>{media ? "Nothing written about this bird yet." : "Looking it up…"}</p>
       )}
-      <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-2 text-xs">
+      {media?.more?.map((m) => (
+        <div key={m.title} className="mt-4">
+          <h3 className="text-[15px] font-bold" style={{ color: "var(--ink)" }}>{m.title}</h3>
+          <p className="mt-1 text-[15px] leading-relaxed" style={{ color: "var(--ink-2)" }}>{m.text}</p>
+        </div>
+      ))}
+      <dl className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-3 text-xs">
+        {media?.facts?.found && <Fact label="Found in" value={media.facts.found[0].toUpperCase() + media.facts.found.slice(1)} wide />}
+        {media?.facts?.habitat && <Fact label="Habitat" value={media.facts.habitat} />}
+        {media?.facts?.eats && <Fact label="Eats" value={media.facts.eats} />}
         <Fact label="Family" value={media?.gbif?.family ?? "—"} />
         <Fact label="Genus" value={media?.gbif?.genus ?? genus} italic />
         <Fact label="Species" value={epithet || "—"} italic />
         <Fact label="Here" value={detail ? detail.rarity : "…"} />
       </dl>
       {media?.wikipedia && (
+        <>
         <a href={media.wikipedia.url} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2 inline-block pt-3 pb-2 -mb-2">
           Read more on Wikipedia
         </a>
+        <p className="text-xs mt-2" style={{ color: "var(--ink-soft)" }}>Text shortened from Wikipedia, CC BY-SA 4.0</p>
+        </>
       )}
     </Card>
   );
@@ -303,9 +315,9 @@ function Stat({ label, value }: { label: string; value: number | string }) {
   );
 }
 
-function Fact({ label, value, italic }: { label: string; value: string; italic?: boolean }) {
+function Fact({ label, value, italic, wide }: { label: string; value: string; italic?: boolean; wide?: boolean }) {
   return (
-    <div>
+    <div className={wide ? "col-span-full" : undefined}>
       <dt style={{ color: "var(--ink-soft)" }}>{label}</dt>
       <dd className={`font-medium ${italic ? "italic" : ""}`} style={{ color: "var(--ink)", fontSize: "0.85rem" }}>{value}</dd>
     </div>

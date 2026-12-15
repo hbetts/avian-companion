@@ -1,13 +1,21 @@
 /**
- * Public reference material for a species: a Wikipedia summary, a range map
- * from Wikidata/Commons, a reference recording (xeno-canto if a key is set,
- * otherwise Wikimedia Commons), and outbound links. Cached for 30 days.
+ * Reference material for a species. What is written about it ships with the site
+ * (src/data/about.json, scripts/build_about.mjs), so a page never depends on
+ * Wikipedia answering; only a bird outside the list is looked up there. The
+ * range key, a reference recording (xeno-canto if a key is set, otherwise
+ * Wikimedia Commons) and the links are fetched and cached for 30 days.
  */
+import aboutData from "@/data/about.json";
 import { getJSON, putJSON } from "./store";
 import type { SpeciesMedia } from "./model";
+import { speciesBySlug } from "./species";
+
+type About = { title?: string; text?: string[]; more?: { title: string; text: string }[]; found?: string; habitat?: string; eats?: string; alt?: string };
+const ABOUT = aboutData as Record<string, About>;
 
 const UA = "avian-companion/1.0 (bird frame companion app)";
 const TTL_MS = 30 * 24 * 3600 * 1000;
+const MEDIA_VERSION = 2; // bump to refetch every cached entry
 
 async function json<T>(url: string, timeoutMs = 8000): Promise<T | null> {
   try {
@@ -119,18 +127,44 @@ async function gbif(sci: string): Promise<SpeciesMedia["gbif"] | undefined> {
   };
 }
 
+/** The text that ships with the site, laid over whatever was fetched. */
+function withAbout(slug: string, media: SpeciesMedia): SpeciesMedia {
+  const a = ABOUT[slug];
+  if (!a) return media;
+  const { found, habitat, eats } = a;
+  return {
+    ...media,
+    ...(a.title && a.text
+      ? { wikipedia: { title: a.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.title.replace(/ /g, "_"))}`, extract: a.text.join("\n\n") } }
+      : {}),
+    ...(a.more ? { more: a.more } : {}),
+    facts: { found, habitat, eats },
+  };
+}
+
 export async function speciesMedia(slug: string, sci: string, com: string): Promise<SpeciesMedia> {
+  return withAbout(slug, await fetchedMedia(slug, sci, com));
+}
+
+async function fetchedMedia(slug: string, sci: string, com: string): Promise<SpeciesMedia> {
   const key = `meta/${slug}.json`;
   const cached = await getJSON<SpeciesMedia>(key);
   // entries cached before the GBIF map existed are refreshed, and so are ones
   // fetched before there was a xeno-canto key, so a new key works at once
-  const stale = cached?.gbif === undefined || (!!process.env.XC_API_KEY && !cached?.xc);
+  const stale = cached?.v !== MEDIA_VERSION || cached?.gbif === undefined || (!!process.env.XC_API_KEY && !cached?.xc);
   if (cached && !stale && Date.now() - new Date(cached.fetched).getTime() < TTL_MS) return cached;
 
-  const [wiki, claims, xc, gb] = await Promise.all([wikipedia(sci, com), wikidata(sci), xenoCanto(sci), gbif(sci)]);
+  const about = ABOUT[slug];
+  const alt = about?.alt; // the same bird under its other scientific name
+  const [wiki, claims, xc, gb] = await Promise.all([
+    about?.title ? { title: about.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(about.title.replace(/ /g, "_"))}`, extract: "" } : wikipedia(sci, com),
+    wikidata(sci),
+    xenoCanto(sci).then((r) => (alt && r.answered && !r.call ? xenoCanto(alt) : r)),
+    gbif(sci).then((r) => r ?? (alt ? gbif(alt) : undefined)),
+  ]);
   const rangeFile = claimStr(claims, "P181");
   const audioFile = claimStr(claims, "P51");
-  const ebird = claimStr(claims, "P3444");
+  const ebird = speciesBySlug(slug)?.ebird ?? claimStr(claims, "P3444");
   const inat = claimStr(claims, "P3151");
   const xcSlug = sci.trim().replace(/\s+/g, "-");
 
@@ -148,8 +182,9 @@ export async function speciesMedia(slug: string, sci: string, com: string): Prom
 
   const media: SpeciesMedia = {
     fetched: new Date().toISOString(),
+    v: MEDIA_VERSION,
     ...(xc.answered ? { xc: true } : {}),
-    ...(wiki ? { wikipedia: wiki } : {}),
+    ...(wiki && !about?.title ? { wikipedia: wiki } : {}), // the site's own text is added by withAbout
     ...(gb ? { gbif: gb } : {}),
     ...(rangeFile ? { rangeMap: { url: commonsFile(rangeFile, 1000), page: commonsPage(rangeFile), credit: "Wikimedia Commons" } } : {}),
     ...(xc.call
@@ -159,8 +194,9 @@ export async function speciesMedia(slug: string, sci: string, com: string): Prom
         : {}),
     links,
   };
-  // only cache a useful answer for the full period; thin answers retry sooner
-  if (wiki || rangeFile || media.call || gb) await putJSON(key, media);
+  // only cache a full answer for the full period: a lookup that came back empty may
+  // just have been refused (Wikipedia and Wikidata limit bursts), so it retries in 6 hours
+  if (wiki && media.call && gb) await putJSON(key, media);
   else await putJSON(key, { ...media, fetched: new Date(Date.now() - TTL_MS + 6 * 3600 * 1000).toISOString() });
   return media;
 }

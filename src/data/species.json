@@ -285,6 +285,7 @@
 "v": "c1fa6da6"
 }
 },
+"mass": 9.7,
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Cisticolidae",
@@ -536,6 +537,7 @@
 "v": "f1dbbe45"
 }
 },
+"iucn": "LC",
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -556,6 +558,8 @@
 "v": "d156bc84"
 }
 },
+"mass": 366,
+"iucn": "LC",
 "order": "Pelecaniformes",
 "orderEn": "Herons, ibises and pelicans",
 "family": "Ardeidae",
@@ -722,6 +726,7 @@
 "v": "4819984c"
 }
 },
+"iucn": "LC",
 "order": "Pelecaniformes",
 "orderEn": "Herons, ibises and pelicans",
 "family": "Ardeidae",
@@ -910,6 +915,7 @@
 "v": "f760c197"
 }
 },
+"iucn": "LC",
 "order": "Coraciiformes",
 "orderEn": "Kingfishers and bee-eaters",
 "family": "Alcedinidae",
@@ -951,6 +957,7 @@
 "v": "50baf204"
 }
 },
+"iucn": "LC",
 "order": "Columbiformes",
 "orderEn": "Pigeons and doves",
 "family": "Columbidae",
@@ -992,6 +999,7 @@
 "v": "4ff73d11"
 }
 },
+"mass": 3400,
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -1054,6 +1062,7 @@
 "v": "e82af530"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Malaconotidae",
@@ -1326,6 +1335,7 @@
 "v": "531b4106"
 }
 },
+"iucn": "LC",
 "order": "Cuculiformes",
 "orderEn": "Cuckoos",
 "family": "Cuculidae",
@@ -1472,6 +1482,7 @@
 "v": "9b7ec825"
 }
 },
+"mass": 361,
 "order": "Musophagiformes",
 "orderEn": "Turacos",
 "family": "Musophagidae",
@@ -1597,6 +1608,8 @@
 "v": "c35a2313"
 }
 },
+"mass": 22.6,
+"iucn": "LC",
 "order": "Apodiformes",
 "orderEn": "Swifts and hummingbirds",
 "family": "Apodidae",
@@ -2057,6 +2070,8 @@
 "v": "96715c6a"
 }
 },
+"mass": 45,
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Alaudidae",
@@ -2643,6 +2658,7 @@
 "v": "61159ce5"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Hirundinidae",
@@ -3104,6 +3120,7 @@
 "v": "4d457ee5"
 }
 },
+"iucn": "LC",
 "order": "Pelecaniformes",
 "orderEn": "Herons, ibises and pelicans",
 "family": "Ardeidae",
@@ -3355,6 +3372,7 @@
 "v": "2ea0f3a2"
 }
 },
+"iucn": "LC",
 "order": "Piciformes",
 "orderEn": "Woodpeckers and barbets",
 "family": "Lybiidae",
@@ -3375,6 +3393,7 @@
 "v": "c3cc881e"
 }
 },
+"iucn": "LC",
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Recurvirostridae",
@@ -3437,6 +3456,7 @@
 "v": "eb32475e"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Muscicapidae",
@@ -3793,6 +3813,8 @@
 "v": "846af403"
 }
 },
+"mass": 8.2,
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Cisticolidae",
@@ -4022,6 +4044,7 @@
 "v": "4d3b0190"
 }
 },
+"mass": 759,
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -4042,6 +4065,7 @@
 "v": "2b8dc572"
 }
 },
+"iucn": "LC",
 "order": "Falconiformes",
 "orderEn": "Falcons",
 "family": "Falconidae",
@@ -4083,6 +4107,7 @@
 "v": "79b41c78"
 }
 },
+"iucn": "LC",
 "order": "Piciformes",
 "orderEn": "Woodpeckers and barbets",
 "family": "Lybiidae",
@@ -4124,6 +4149,7 @@
 "v": "7f098d50"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Muscicapidae",
@@ -4291,6 +4317,7 @@
 "v": "87c1fa17"
 }
 },
+"mass": 50.7,
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Buphagidae",
@@ -4311,6 +4338,7 @@
 "v": "7e457fd1"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Fringillidae",
@@ -4373,6 +4401,8 @@
 "v": "861f0034"
 }
 },
+"mass": 31.2,
+"iucn": "LC",
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Charadriidae",
@@ -4392,6 +4422,8 @@
 "v": "adbb6743"
 }
 },
+"mass": 290,
+"iucn": "LC",
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -4453,6 +4485,7 @@
 "v": "de5d59f8"
 }
 },
+"mass": 26.3,
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Alaudidae",
@@ -4494,6 +4527,7 @@
 "v": "1893b796"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Emberizidae",
@@ -4514,6 +4548,7 @@
 "v": "585964c9"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Zosteropidae",
@@ -4765,6 +4800,7 @@
 "v": "c20f708f"
 }
 },
+"mass": 699,
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -4953,6 +4989,7 @@
 "v": "d512fc31"
 }
 },
+"mass": 87.4,
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -5099,6 +5136,7 @@
 "v": "92a3eec3"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Motacillidae",
@@ -5245,6 +5283,7 @@
 "v": "8cec434f"
 }
 },
+"iucn": "LC",
 "order": "Strigiformes",
 "orderEn": "Owls",
 "family": "Tytonidae",
@@ -5412,6 +5451,7 @@
 "v": "c8e62060"
 }
 },
+"mass": 2115,
 "order": "Strigiformes",
 "orderEn": "Owls",
 "family": "Strigidae",
@@ -5495,6 +5535,7 @@
 "v": "3c23bf24"
 }
 },
+"mass": 131,
 "order": "Accipitriformes",
 "orderEn": "Hawks and eagles",
 "family": "Accipitridae",
@@ -5872,6 +5913,7 @@
 "v": "4861a49a"
 }
 },
+"mass": 99.5,
 "order": "Pelecaniformes",
 "orderEn": "Herons, ibises and pelicans",
 "family": "Ardeidae",
@@ -5955,6 +5997,7 @@
 "v": "42f3a2cf"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Cisticolidae",
@@ -6773,6 +6816,8 @@
 "v": "06292b67"
 }
 },
+"mass": 636,
+"ebird": "purswa2",
 "order": "Gruiformes",
 "orderEn": "Cranes and rails",
 "family": "Rallidae",
@@ -7107,6 +7152,7 @@
 "v": "80651df0"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Macrosphenidae",
@@ -7127,6 +7173,7 @@
 "v": "46fe7b08"
 }
 },
+"mass": 38.7,
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Charadriidae",
@@ -7756,6 +7803,8 @@
 "v": "da49d526"
 }
 },
+"mass": 15.6,
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Muscicapidae",
@@ -8741,6 +8790,7 @@
 "v": "903450bd"
 }
 },
+"iucn": "LC",
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Scolopacidae",
@@ -8761,6 +8811,7 @@
 "v": "455764d4"
 }
 },
+"iucn": "LC",
 "order": "Piciformes",
 "orderEn": "Woodpeckers and barbets",
 "family": "Lybiidae",
@@ -8823,6 +8874,7 @@
 "v": "c973c704"
 }
 },
+"iucn": "LC",
 "order": "Cuculiformes",
 "orderEn": "Cuckoos",
 "family": "Cuculidae",
@@ -8906,6 +8958,7 @@
 "v": "65952bb8"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Pycnonotidae",
@@ -9010,6 +9063,8 @@
 "v": "57df7645"
 }
 },
+"mass": 35.8,
+"iucn": "LC",
 "order": "Piciformes",
 "orderEn": "Woodpeckers and barbets",
 "family": "Lybiidae",
@@ -9092,6 +9147,7 @@
 "v": "c60427df"
 }
 },
+"mass": 216,
 "order": "Musophagiformes",
 "orderEn": "Turacos",
 "family": "Musophagidae",
@@ -9154,6 +9210,7 @@
 "v": "2f136266"
 }
 },
+"mass": 67,
 "order": "Strigiformes",
 "orderEn": "Owls",
 "family": "Strigidae",
@@ -9174,6 +9231,7 @@
 "v": "6d06bf65"
 }
 },
+"iucn": "LC",
 "order": "Piciformes",
 "orderEn": "Woodpeckers and barbets",
 "family": "Picidae",
@@ -9656,6 +9714,7 @@
 "v": "da461017"
 }
 },
+"mass": 28.3,
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Pycnonotidae",
@@ -10243,6 +10302,7 @@
 "v": "13c5bbfe"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Monarchidae",
@@ -11354,6 +11414,7 @@
 "v": "ea14c7d8"
 }
 },
+"mass": 42.3,
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Charadriidae",
@@ -11584,6 +11645,7 @@
 "v": "43a5a97c"
 }
 },
+"mass": 64,
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Charadriidae",
@@ -11625,6 +11687,7 @@
 "v": "78a559ae"
 }
 },
+"mass": 74,
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Turdidae",
@@ -12044,6 +12107,7 @@
 "v": "279f5d41"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Phylloscopidae",
@@ -12064,6 +12128,7 @@
 "v": "41834092"
 }
 },
+"mass": 39.6,
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Muscicapidae",
@@ -12105,6 +12170,7 @@
 "v": "4e5db7ac"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Paridae",
@@ -12167,6 +12233,8 @@
 "v": "cafb6423"
 }
 },
+"mass": 342,
+"iucn": "LC",
 "order": "Anseriformes",
 "orderEn": "Waterfowl",
 "family": "Anatidae",
@@ -12270,6 +12338,7 @@
 "v": "c2d26b15"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Platysteiridae",
@@ -12437,6 +12506,7 @@
 "v": "11326270"
 }
 },
+"iucn": "LC",
 "order": "Bucerotiformes",
 "orderEn": "Hornbills and hoopoes",
 "family": "Bucerotidae",
@@ -12583,6 +12653,7 @@
 "v": "716727f7"
 }
 },
+"mass": 74.8,
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Charadriidae",
@@ -13065,6 +13136,7 @@
 "v": "14701f44"
 }
 },
+"iucn": "LC",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Muscicapidae",
@@ -13148,6 +13220,7 @@
 "v": "46b0ca9f"
 }
 },
+"iucn": "LC",
 "order": "Strigiformes",
 "orderEn": "Owls",
 "family": "Strigidae",
@@ -13672,6 +13745,7 @@
 "v": "31acbc30"
 }
 },
+"iucn": "NT",
 "order": "Passeriformes",
 "orderEn": "Perching birds",
 "family": "Platysteiridae",
@@ -13818,6 +13892,7 @@
 "v": "42312a23"
 }
 },
+"iucn": "LC",
 "order": "Piciformes",
 "orderEn": "Woodpeckers and barbets",
 "family": "Lybiidae",
@@ -13985,6 +14060,7 @@
 "v": "bca5c16d"
 }
 },
+"mass": 200,
 "order": "Charadriiformes",
 "orderEn": "Shorebirds and gulls",
 "family": "Laridae",
@@ -14005,6 +14081,7 @@
 "v": "a67a9875"
 }
 },
+"iucn": "LC",
 "order": "Bucerotiformes",
 "orderEn": "Hornbills and hoopoes",
 "family": "Bucerotidae",
