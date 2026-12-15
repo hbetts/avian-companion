@@ -1,28 +1,39 @@
 import sharp, { type Sharp } from "sharp";
 import { CROP, FOCUS, H, LAKES, OTHER, W } from "@/lib/eastAfricaMap";
+import rangeNames from "@/data/range-names.json";
 
 export const runtime = "nodejs";
 
 /*
  * A bird's range on the East Africa map, drawn the way a field guide does: one
  * green area over the land. It comes from GBIF's records rather than an expert's
- * drawing: every ~20 km square with a record counts, then the squares are
+ * drawing: every spot with a record counts as a small dot, then the dots are
  * smoothed into an area (lone records far from the rest drop out) and trimmed
  * to the land. Returns a transparent PNG the size of the map, or 204 when the
  * bird has no records in East Africa. The CDN keeps each one for a month.
  *
  * Tiles: GBIF EPSG:4326 density tiles, zoom 4, x 18..19 and y 7..9, the same
  * pixel grid as src/lib/eastAfricaMap.ts (scripts/east_africa_map.py).
+ *
+ * Renamed birds: GBIF files records sent in under a recent name (Tachyspiza
+ * badia, the Shikra) by genus only, so the species' own tiles miss them, and a
+ * retired name's key has few records of its own. src/data/range-names.json
+ * (scripts/range_names.py) lists the keys to draw for those birds and the
+ * records to add as dots.
  */
 const Z = 4, X0 = 18, X1 = 19, Y0 = 7, Y1 = 9, TILE = 512;
 const GREEN = [0x6f, 0xae, 0x3f];
 const SIGMA = 10; // smoothing, in map pixels (~45 per degree)
 const T0 = 0.075, T1 = 0.1; // smoothed presence at which the green starts / is solid
 
-const tileUrl = (x: number, y: number, key: string) =>
+/** Keys to draw in place of the bird's own, and dots to add (pixel n % COLUMNS, n / COLUMNS of the mosaic). */
+const RENAMED: Record<string, { keys: number[]; dots?: number[] }> = rangeNames;
+const COLUMNS = TILE * (X1 - X0 + 1);
+
+const tileUrl = (x: number, y: number, key: string | number) =>
   `https://api.gbif.org/v2/map/occurrence/density/${Z}/${x}/${y}@1x.png?srs=EPSG:4326&taxonKey=${key}&bin=square&squareSize=8&style=classic.poly`;
 
-async function tile(x: number, y: number, key: string): Promise<Buffer | null> {
+async function tile(x: number, y: number, key: string | number): Promise<Buffer | null> {
   const res = await fetch(tileUrl(x, y, key), { signal: AbortSignal.timeout(15_000) });
   if (res.status === 204 || res.status === 404) return null; // no records in this tile
   if (!res.ok) throw new Error(`GBIF ${res.status}`);
@@ -53,17 +64,18 @@ export async function GET(_req: Request, ctx: { params: Promise<{ key: string }>
   const { key } = await ctx.params;
   if (!/^\d{1,10}$/.test(key)) return new Response("bad taxon key", { status: 400 });
 
-  const cells: { x: number; y: number }[] = [];
-  for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) cells.push({ x, y });
+  const { keys, dots = [] } = RENAMED[key] ?? { keys: [key] };
+  const cells: { x: number; y: number; key: string | number }[] = [];
+  for (const k of keys) for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) cells.push({ x, y, key: k });
   let tiles: (Buffer | null)[];
   try {
-    tiles = await Promise.all(cells.map((c) => tile(c.x, c.y, key)));
+    tiles = await Promise.all(cells.map((c) => tile(c.x, c.y, c.key)));
   } catch {
     return new Response("records unavailable", { status: 502, headers: { "Cache-Control": "no-store" } });
   }
 
   const cache = { "Cache-Control": "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=604800" };
-  if (tiles.every((t) => !t)) return new Response(null, { status: 204, headers: cache });
+  if (tiles.every((t) => !t) && !dots.length) return new Response(null, { status: 204, headers: cache });
 
   const mosaic = await sharp({
     create: { width: TILE * (X1 - X0 + 1), height: TILE * (Y1 - Y0 + 1), channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
@@ -76,6 +88,12 @@ export async function GET(_req: Request, ctx: { params: Promise<{ key: string }>
   const alpha = await channel(sharp(mosaic).extract({ left: CROP.left, top: CROP.top, width: W, height: H }).extractChannel(3));
   const presence = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) presence[i] = alpha[i] > 0 ? 255 : 0;
+  for (const n of dots) {
+    const cx = (n % COLUMNS) - CROP.left, cy = Math.floor(n / COLUMNS) - CROP.top;
+    // 3 x 3 pixels, the size GBIF draws a record in its tiles
+    for (let y = Math.max(0, cy - 1); y <= Math.min(H - 1, cy + 1); y++)
+      for (let x = Math.max(0, cx - 1); x <= Math.min(W - 1, cx + 1); x++) presence[y * W + x] = 255;
+  }
   const smooth = await channel(sharp(Buffer.from(presence), { raw: { width: W, height: H, channels: 1 } }).blur(SIGMA));
 
   const ground = await land();

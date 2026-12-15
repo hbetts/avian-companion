@@ -9,7 +9,7 @@ import { BORDERS, FOCUS, H, LAKES, OTHER, W, project } from "@/lib/eastAfricaMap
  * from GBIF's records via /api/range/[key] (a PNG on the same pixel grid).
  */
 type State = "loading" | "slow" | "ready" | "empty" | "failed";
-const VERSION = 1; // bump when /api/range draws differently, so cached ranges are refetched
+const VERSION = 2; // bump when /api/range draws differently, so cached ranges are refetched
 
 export function RangeMap({ taxonKey, station, name }: { taxonKey: number; station?: { lat: number; lon: number; name?: string }; name: string }) {
   const [state, setState] = useState<State>("loading");
