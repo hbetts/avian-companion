@@ -7,6 +7,7 @@
  *   habitat, eats       AVONET, from ../stickers/data
  *   alt                 its other scientific name, which xeno-canto or GBIF may use
  *   xc                  more names to try on xeno-canto (XC_NAMES below)
+ *   call                a recording to use when xeno-canto and Wikidata have none (CLIPS below)
  *
  *   node scripts/build_about.mjs        (after fetch_about.mjs, or when birds are added)
  */
@@ -41,6 +42,15 @@ const XC_NAMES = {
   "bradornis-microrhynchus": ["Melaenornis microrhynchus", "Agricola microrhynchus"],
   "pholia-sharpii": ["Poeoptera sharpii", "Cinnyricinclus sharpii"],
   "padda-oryzivora": ["Lonchura oryzivora"],
+};
+// openly licensed, and BirdNET agrees it is the right bird
+const CLIPS = {
+  "padda-oryzivora": {
+    url: "https://static.inaturalist.org/sounds/2239575.wav",
+    credit: "Sam Hambly · iNaturalist (Thailand), CC BY 4.0",
+    source: "inaturalist",
+    page: "https://www.inaturalist.org/observations/416701212",
+  },
 };
 const MAX = 480; // characters per section
 
@@ -87,6 +97,7 @@ for (const s of species) {
       eats: EATS[t.trophicNiche],
       alt: m.avilist && m.avilist !== s.sci && m.avilist.split(" ").length === 2 ? m.avilist : undefined,
       xc: XC_NAMES[s.slug],
+      call: CLIPS[s.slug],
     }).filter(([, v]) => v !== undefined),
   );
   if ((w?.lead.length ?? 0) < 250 && !more.length) bare.push(`${s.com} (${w?.lead.length ?? 0})`);

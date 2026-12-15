@@ -10,7 +10,7 @@ import { getJSON, putJSON } from "./store";
 import type { SpeciesMedia } from "./model";
 import { speciesBySlug } from "./species";
 
-type About = { title?: string; text?: string[]; more?: { title: string; text: string }[]; found?: string; habitat?: string; eats?: string; alt?: string; xc?: string[] };
+type About = { title?: string; text?: string[]; more?: { title: string; text: string }[]; found?: string; habitat?: string; eats?: string; alt?: string; xc?: string[]; call?: SpeciesMedia["call"] };
 const ABOUT = aboutData as Record<string, About>;
 
 const UA = "avian-companion/1.0 (bird frame companion app)";
@@ -138,6 +138,7 @@ function withAbout(slug: string, media: SpeciesMedia): SpeciesMedia {
       ? { wikipedia: { title: a.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.title.replace(/ /g, "_"))}`, extract: a.text.join("\n\n") } }
       : {}),
     ...(a.more ? { more: a.more } : {}),
+    ...(a.call && !media.call ? { call: a.call } : {}),
     facts: { found, habitat, eats },
   };
 }

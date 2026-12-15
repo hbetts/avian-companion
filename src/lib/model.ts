@@ -147,7 +147,7 @@ export type SpeciesMedia = {
   facts?: { found?: string; habitat?: string; eats?: string };
   rangeMap?: { url: string; page: string; credit?: string };
   gbif?: { key: number; family?: string; order?: string; genus?: string };
-  call?: { url: string; credit: string; source: "xeno-canto" | "wikimedia"; page?: string };
+  call?: { url: string; credit: string; source: "xeno-canto" | "wikimedia" | "inaturalist"; page?: string };
   links: { label: string; url: string }[];
 };
 
